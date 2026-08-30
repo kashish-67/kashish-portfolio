@@ -705,16 +705,16 @@
     updateGlow();
   })();
 
-  // Scroll Progress and ScrollSpy active states
+  // Scroll Progress and Smart active navbar spy
   (function() {
     const bar = document.getElementById('scrollProgress');
     const navLinks = document.querySelectorAll('.nav-links a');
-    const sections = document.querySelectorAll('section, header, .stats-banner');
+    const sections = document.querySelectorAll('section[id], header');
     
-    // Timeline progressive line filler height based on timeline section boundaries
     const timeline = document.getElementById('experienceTimeline');
     const timelineProgress = document.getElementById('timelineProgress');
 
+    // Thin scroll progress indicator and timeline filler updates
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
       const st = h.scrollTop || document.body.scrollTop;
@@ -722,25 +722,6 @@
       const percent = (st / (sh - h.clientHeight)) * 100;
       if (bar) bar.style.width = percent + '%';
 
-      let current = '';
-      sections.forEach(sec => {
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight;
-        if (window.scrollY >= top - 220) {
-          current = sec.getAttribute('id') || '';
-        }
-      });
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        const href = link.getAttribute('href');
-        if (href === '#' && current === '') {
-          link.classList.add('active');
-        } else if (href === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-
-      // Calculate timeline progress filling relative to scroll position
       if (timeline && timelineProgress) {
         const rect = timeline.getBoundingClientRect();
         const viewH = window.innerHeight;
@@ -750,7 +731,35 @@
         }
       }
     });
+
+    // IntersectionObserver highlighting active navigation menu
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -60% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id') || '';
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            if (href === '#' && id === '') {
+              link.classList.add('active');
+            } else if (href === '#' + id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(sec => observer.observe(sec));
   })();
+
+
 
   // Mobile Hamburger toggler
   (function() {
@@ -1515,11 +1524,32 @@
     });
   })();
 
-  // ===== MAGNETIC INTERACTIONS =====
+  // ===== MAGNETIC INTERACTIONS & CLICK RIPPLES =====
   (function() {
+    // Click ripple effect for all buttons
+    const buttons = document.querySelectorAll('.btn, .nav-cta, .cta-connect, .simulator-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        
+        btn.appendChild(ripple);
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+
     if (window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const magneticElements = document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta, .cta-connect, .social-icon-btn');
+    // Magnetic interaction only for important desktop CTA buttons
+    const magneticElements = document.querySelectorAll('.btn-primary[href="#projects"], a[download], .nav-cta');
     magneticElements.forEach(el => {
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
