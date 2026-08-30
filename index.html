@@ -18,13 +18,28 @@
 <header>
   <nav>
     <div class="logo"><span class="ring">KG</span> Kashish Gupta</div>
-    <div class="nav-links">
+    <!-- Mobile Hamburger Menu Toggle -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#">Home</a>
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
     </div>
-    <a class="nav-cta" href="#contact">Let's talk</a>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle visual theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="nav-cta" href="#contact">Let's talk</a>
+    </div>
   </nav>
 </header>
 
@@ -34,34 +49,57 @@
   <section class="hero">
     <div>
       <div class="eyebrow"><span class="live-dot"></span> OPEN TO WORK — NOIDA, INDIA</div>
+      <div class="name-title">Kashish Gupta</div>
       <h1>I build software that <span class="accent">speaks, connects,</span> and ships.</h1>
       <p class="lede">Python & full-stack developer specialising in AI voice agents and backend integrations. At QalaLabs, I built a live AI calling agent and shipped real UI changes to production websites — not prototypes, the real thing.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#contact">Get in touch →</a>
-        <a class="btn btn-ghost" href="https://github.com/kashish-67" target="_blank" rel="noopener">View GitHub</a>
+        <a class="btn btn-primary" href="#projects">View My Work</a>
+        <a class="btn btn-secondary" href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+        <a class="btn btn-ghost" href="#contact">Contact Me</a>
       </div>
     </div>
 
-    <div class="call-card" aria-hidden="true">
-      <div class="call-top">
-        <div class="call-status"><span class="dot"></span> LIVE CALL</div>
-        <div class="call-timer" id="callTimer">00:07</div>
+    <div class="hero-visual-area">
+      <!-- 3D Canvas Background -->
+      <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      
+      <!-- Profile Picture Frame -->
+      <div class="profile-card-container">
+        <div class="profile-frame">
+          <img src="assets/profile.jpg" id="profileImage" alt="Kashish Gupta" onerror="handleProfileError()">
+          <div class="profile-placeholder" id="profilePlaceholder">
+            <div class="avatar-logo">KG</div>
+            <div class="avatar-text">Kashish Gupta</div>
+            <div class="avatar-sub">Photo Placeholder</div>
+          </div>
+        </div>
       </div>
-      <div class="call-avatar">AI</div>
-      <div class="call-name">AI Voice Agent</div>
-      <div class="call-sub">calling via LiveKit + Twilio</div>
-      <div class="call-wave">
-        <span style="animation-delay:0.0s"></span><span style="animation-delay:0.1s"></span>
-        <span style="animation-delay:0.2s"></span><span style="animation-delay:0.05s"></span>
-        <span style="animation-delay:0.3s"></span><span style="animation-delay:0.15s"></span>
-        <span style="animation-delay:0.25s"></span><span style="animation-delay:0.4s"></span>
-        <span style="animation-delay:0.1s"></span><span style="animation-delay:0.35s"></span>
-        <span style="animation-delay:0.2s"></span><span style="animation-delay:0.05s"></span>
-        <span style="animation-delay:0.3s"></span><span style="animation-delay:0.15s"></span>
-        <span style="animation-delay:0.0s"></span><span style="animation-delay:0.25s"></span>
-      </div>
-      <div class="call-tags">
-        <span>Deepgram</span><span>Cartesia</span><span>MCP</span>
+
+      <!-- Live Call Card widget -->
+      <div class="call-card" aria-hidden="true">
+        <div class="call-top">
+          <div class="call-status"><span class="dot"></span> LIVE CALL</div>
+          <div class="call-timer" id="callTimer">00:07</div>
+        </div>
+        <div class="call-avatar">AI</div>
+        <div class="call-name">AI Voice Agent</div>
+        <div class="call-sub">calling via LiveKit + Twilio</div>
+        <div class="call-wave">
+          <span style="animation-delay:0.0s"></span><span style="animation-delay:0.1s"></span>
+          <span style="animation-delay:0.2s"></span><span style="animation-delay:0.05s"></span>
+          <span style="animation-delay:0.3s"></span><span style="animation-delay:0.15s"></span>
+          <span style="animation-delay:0.25s"></span><span style="animation-delay:0.4s"></span>
+          <span style="animation-delay:0.1s"></span><span style="animation-delay:0.35s"></span>
+          <span style="animation-delay:0.2s"></span><span style="animation-delay:0.05s"></span>
+          <span style="animation-delay:0.3s"></span><span style="animation-delay:0.15s"></span>
+          <span style="animation-delay:0.0s"></span><span style="animation-delay:0.25s"></span>
+        </div>
+        <div class="call-tags">
+          <span>Deepgram</span><span>Cartesia</span><span>MCP</span>
+        </div>
       </div>
     </div>
   </section>
@@ -89,7 +127,7 @@
           <p>I care about code that ships — clean commits, working demos, and features that real users touch.</p>
         </div>
       </div>
-      <div class="fact-card">
+      <div class="fact-card glass-card">
         <div class="fact-row"><span>LOCATION</span><span>Noida, Uttar Pradesh, IN</span></div>
         <div class="fact-row"><span>FOCUS</span><span>Python · AI Voice · Full-Stack</span></div>
         <div class="fact-row"><span>EDUCATION</span><span>B.Tech CSE, AKS University</span></div>
@@ -108,7 +146,7 @@
     <div class="timeline">
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-card">
+        <div class="tl-card glass-card">
           <div class="tl-date">JUL 2026 — AUG 2026</div>
           <div class="tl-role">Junior Developer</div>
           <div class="tl-company">QalaLabs <span class="loc">· Noida, Uttar Pradesh</span></div>
@@ -126,7 +164,7 @@
       </div>
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-card">
+        <div class="tl-card glass-card">
           <div class="tl-date">JAN 2025 — MAY 2025</div>
           <div class="tl-role">Python Full Stack Development Intern</div>
           <div class="tl-company">S O Infotech <span class="loc">· Noida, Uttar Pradesh</span></div>
@@ -150,7 +188,7 @@
       <span class="section-title">Projects</span>
     </div>
     <div class="projects-grid">
-      <div class="card">
+      <div class="card glass-card">
         <div class="card-bar"></div>
         <div class="card-body">
           <div class="card-top">
@@ -167,7 +205,7 @@
           </div>
         </div>
       </div>
-      <div class="card">
+      <div class="card glass-card">
         <div class="card-bar"></div>
         <div class="card-body">
           <div class="card-top">
@@ -186,26 +224,55 @@
     </div>
   </section>
 
+  <!-- RESUME -->
+  <section id="resume" class="reveal">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title">Resume</span>
+    </div>
+    <div class="resume-container">
+      <div class="resume-card glass-card">
+        <div class="resume-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="resume-info">
+          <h3>Kashish_Gupta_Resume.pdf</h3>
+          <p>B.Tech Computer Science & Engineering · Python & AI Developer · Noida, IN</p>
+        </div>
+        <div class="resume-actions">
+          <a href="assets/resume.pdf" class="btn btn-primary" download="Kashish_Gupta_Resume.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF
+          </a>
+          <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SKILLS -->
   <section id="skills" class="reveal">
     <div class="section-head">
-      <span class="section-num">04</span>
+      <span class="section-num">05</span>
       <span class="section-title">Skills</span>
     </div>
     <div class="skills-grid">
-      <div class="skill-card">
+      <div class="skill-card glass-card">
         <h3>Languages</h3>
         <ul><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card glass-card">
         <h3>Frameworks</h3>
         <ul><li>Django</li><li>React JS</li><li>Node.js</li></ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card glass-card">
         <h3>AI & Voice</h3>
         <ul><li>MCP Servers</li><li>Twilio</li><li>LiveKit</li><li>Deepgram</li><li>Cartesia</li></ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-card glass-card">
         <h3>Tools & Data</h3>
         <ul><li>Git & GitHub</li><li>MySQL</li><li>MongoDB</li><li>REST APIs</li></ul>
       </div>
@@ -215,7 +282,7 @@
   <!-- CONTACT -->
   <section id="contact" class="reveal">
     <div class="contact-card">
-      <div class="contact-title">Let's build something<br>that ships.</div>
+      <div class="contact-title">Let's build something<br><span>that ships.</span></div>
       <p>Open to Software / Python Developer roles. Reach out directly — I usually reply within a day.</p>
       <div class="contact-links">
         <a class="contact-row" href="mailto:kg897595@gmail.com">
@@ -247,7 +314,7 @@
   <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with Kashish's AI assistant" aria-hidden="true">
+<div class="chat-panel glass-card" id="chatPanel" role="dialog" aria-label="Chat with Kashish's AI assistant" aria-hidden="true">
   <div class="chat-head">
     <div class="avatar">KG</div>
     <div class="info">
@@ -256,13 +323,16 @@
     </div>
   </div>
   <div class="chat-body" id="chatBody">
-    <div class="msg bot">Hey! 👋 I'm a small AI assistant Kashish built to answer questions about his work. Ask me about his <strong>experience</strong>, <strong>skills</strong>, <strong>projects</strong>, or how to <strong>get in touch</strong>.</div>
+    <div class="msg bot">Hey! 👋 I'm a small AI assistant Kashish built to answer questions about her work. Ask me about her <strong>experience</strong>, <strong>skills</strong>, <strong>projects</strong>, or how to <strong>get in touch</strong>.</div>
   </div>
   <div class="chat-suggest" id="chatSuggest">
-    <button class="chip" type="button">Tell me about QalaLabs</button>
-    <button class="chip" type="button">What are his skills?</button>
-    <button class="chip" type="button">Show me his projects</button>
-    <button class="chip" type="button">How do I contact him?</button>
+    <button class="chip" type="button">Tell me about Kashish</button>
+    <button class="chip" type="button">What are her technical skills?</button>
+    <button class="chip" type="button">What projects has she worked on?</button>
+    <button class="chip" type="button">Tell me about her AI Calling Agent</button>
+    <button class="chip" type="button">What experience does she have?</button>
+    <button class="chip" type="button">How can I contact her?</button>
+    <button class="chip" type="button">Can I download her resume?</button>
   </div>
   <form class="chat-input-row" id="chatForm">
     <input type="text" id="chatInput" placeholder="Ask a question…" autocomplete="off" aria-label="Type your question">
@@ -273,11 +343,49 @@
 </div>
 
 <script>
+  // Theme Switching Toggle logic with persistence
+  (function() {
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+        localStorage.setItem('theme', currentTheme);
+      });
+    }
+  })();
+
+  // Mobile navigation drawer toggle
+  (function() {
+    const toggleBtn = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (toggleBtn && navLinks) {
+      toggleBtn.addEventListener('click', () => {
+        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.setAttribute('aria-expanded', !expanded);
+        toggleBtn.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleBtn.classList.remove('active');
+          navLinks.classList.remove('active');
+        });
+      });
+    }
+  })();
+
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08 });
   revealEls.forEach(el => io.observe(el));
 
   // Fake live call timer
@@ -292,6 +400,203 @@
     }, 1000);
   }
 
+  // Profile image fallback error handler
+  function handleProfileError() {
+    const img = document.getElementById('profileImage');
+    if (img) img.style.display = 'none';
+    const placeholder = document.getElementById('profilePlaceholder');
+    if (placeholder) placeholder.style.display = 'flex';
+  }
+  
+  window.addEventListener('load', () => {
+    const img = document.getElementById('profileImage');
+    if (img) {
+      if (img.naturalWidth === 0 || img.naturalHeight === 0) {
+        handleProfileError();
+      } else {
+        img.style.display = 'block';
+        const placeholder = document.getElementById('profilePlaceholder');
+        if (placeholder) placeholder.style.display = 'none';
+      }
+    }
+  });
+
+  // ===== INTERACTIVE 3D CANVAS VISUAL =====
+  (function() {
+    const canvas = document.getElementById('heroCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animationId;
+    let width = canvas.width = canvas.offsetWidth;
+    let height = canvas.height = canvas.offsetHeight;
+
+    const particles = [];
+    const particleCount = 45;
+    const connectionDistance = 110;
+    let mouse = { x: null, y: null, active: false };
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.z = Math.random() * 200 + 50; 
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.radius = Math.random() * 1.5 + 1.2;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0) this.x = width;
+        if (this.x > width) this.x = 0;
+        if (this.y < 0) this.y = height;
+        if (this.y > height) this.y = 0;
+
+        if (mouse.active && mouse.x !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            const force = (130 - dist) / 130;
+            this.x -= dx * force * 0.02;
+            this.y -= dy * force * 0.02;
+          }
+        }
+      }
+
+      draw() {
+        const scale = 150 / this.z;
+        const x3d = (this.x - width / 2) * scale + width / 2;
+        const y3d = (this.y - height / 2) * scale + height / 2;
+        const r3d = this.radius * scale;
+
+        ctx.beginPath();
+        ctx.arc(x3d, y3d, r3d, 0, Math.PI * 2);
+        
+        // Dynamic color lookup based on light theme variable
+        const isLight = document.body.classList.contains('light-theme');
+        const color = isLight ? '79, 70, 229' : '99, 102, 241';
+        ctx.fillStyle = `rgba(${color}, ${Math.min(1, scale * 0.38)})`;
+        ctx.fill();
+      }
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return; 
+    }
+
+    const isMobile = window.innerWidth < 768;
+    const activeCount = isMobile ? 18 : particleCount;
+
+    for (let i = 0; i < activeCount; i++) {
+      particles.push(new Particle());
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.active = false;
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+
+      ctx.lineWidth = 0.55;
+      for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        const s1 = 150 / p1.z;
+        const x1 = (p1.x - width / 2) * s1 + width / 2;
+        const y1 = (p1.y - height / 2) * s1 + height / 2;
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const s2 = 150 / p2.z;
+          const x2 = (p2.x - width / 2) * s2 + width / 2;
+          const y2 = (p2.y - height / 2) * s2 + height / 2;
+
+          const dx = x1 - x2;
+          const dy = y1 - y2;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < connectionDistance) {
+            const alpha = (1 - dist / connectionDistance) * 0.16;
+            const isLight = document.body.classList.contains('light-theme');
+            const color = isLight ? '79, 70, 229' : '124, 107, 255';
+            ctx.strokeStyle = `rgba(${color}, ${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+        }
+      }
+      animationId = requestAnimationFrame(animate);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animate();
+        } else {
+          cancelAnimationFrame(animationId);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    observer.observe(canvas);
+  })();
+
+  // ===== 3D CARD TILT EFFECT =====
+  (function() {
+    const cards = document.querySelectorAll('.card, .profile-card-container, .resume-card');
+    if (window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return; 
+    }
+    
+    cards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xc = rect.width / 2;
+        const yc = rect.height / 2;
+        const angleX = (yc - y) / 18; 
+        const angleY = (x - xc) / 18;
+        
+        card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.015, 1.015, 1.015)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      });
+    });
+  })();
+
   // ===== CHATBOT LOGIC =====
   (function(){
     const toggle = document.getElementById('chatToggle');
@@ -304,24 +609,32 @@
 
     const KB = [
       {
+        keys: ['kashish','who is','about','biography','intro'],
+        reply: `<strong>Kashish Gupta</strong> is a Python & full-stack developer specializing in AI voice agents and backend integrations. She holds a B.Tech in Computer Science and Engineering from AKS University with a CGPA of 7.46, and is based in Noida, Uttar Pradesh, India.`
+      },
+      {
         keys: ['qalalabs','qala','recent job','recent work','current job','current role','latest experience'],
-        reply: `At <strong>QalaLabs</strong> (Jul–Aug 2026), Kashish worked as a Junior Developer. He built MCP servers connecting Tally, Gmail, WhatsApp & Shiprocket, developed an AI voice calling agent using Twilio, LiveKit, Deepgram & Cartesia, and shipped UI/UX updates to two live sites — StreetPlayR.com and AirborneAviation.in.`
+        reply: `At <strong>QalaLabs</strong> (Jul–Aug 2026), Kashish worked as a Junior Developer. She built MCP servers connecting Tally, Gmail, WhatsApp & Shiprocket, developed an AI voice calling agent using Twilio, LiveKit, Deepgram & Cartesia, and shipped UI/UX updates to two live sites — StreetPlayR.com and AirborneAviation.in.`
       },
       {
         keys: ['experience','work history','job','intern','career','background'],
-        reply: `Kashish has two roles on his resume: <strong>Junior Developer at QalaLabs</strong> (Jul–Aug 2026) building AI voice agents & MCP servers, and <strong>Python Full Stack Intern at S O Infotech</strong> (Jan–May 2025) building Django web apps. Want details on either one?`
+        reply: `Kashish has two roles on her resume: <strong>Junior Developer at QalaLabs</strong> (Jul–Aug 2026) building AI voice agents & MCP servers, and <strong>Python Full Stack Intern at S O Infotech</strong> (Jan–May 2025) building Django web apps. Want details on either one?`
       },
       {
         keys: ['skill','tech stack','technolog','stack','tools','language'],
-        reply: `His core stack: <strong>Python, Django, JavaScript, React JS, Node.js</strong> — plus AI/voice tools like <strong>MCP Servers, Twilio, LiveKit, Deepgram, and Cartesia</strong>. He also works with MySQL, MongoDB, Git & GitHub.`
+        reply: `Her core stack includes <strong>Python, Django, JavaScript, React JS, and Node.js</strong>. She has advanced skills in AI/voice tools like <strong>MCP Servers, Twilio, LiveKit, Deepgram, and Cartesia</strong>, along with MySQL, MongoDB, Git & GitHub.`
       },
       {
-        keys: ['project','portfolio project','built','voice assistant','ai voice'],
-        reply: `Check out his <strong>AI Voice Assistant</strong> — a real-time voice chat app with switchable personalities (Jarvis, Teacher, Interviewer). <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub</a> · <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a>. He also built a Blog Writing Platform with React & Firebase.`
+        keys: ['calling agent','ai calling','twilio','livekit','voice assistant'],
+        reply: `Kashish built an **AI Calling Agent** at QalaLabs powered by Twilio, LiveKit, Deepgram, and Cartesia. She also built a personal **AI Voice Assistant** enabling real-time conversations with Jarvis, Teacher, Interviewer, and Friendly personalities. <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub</a> · <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a>.`
+      },
+      {
+        keys: ['project','portfolio project','built','blog','platform'],
+        reply: `Her notable projects include:<br>1. **AI Voice Assistant**: Voice chat app with selectable personalities. <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a><br>2. **Blog Writing Platform**: A React & Firebase application for personal blogging.`
       },
       {
         keys: ['contact','email','phone','reach','hire','linkedin','github','number'],
-        reply: `You can reach Kashish at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a> or <a href="tel:+919343234073">+91 93432 34073</a>. He's also on <a href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/kashish-67" target="_blank" rel="noopener">GitHub</a>.`
+        reply: `You can reach Kashish at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a> or <a href="tel:+919343234073">+91 93432 34073</a>. She's also on <a href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/kashish-67" target="_blank" rel="noopener">GitHub</a>.`
       },
       {
         keys: ['education','college','degree','university','cgpa','study'],
@@ -329,11 +642,15 @@
       },
       {
         keys: ['available','open to work','hiring','looking for','role','job opportunity'],
-        reply: `Yes — Kashish is currently <strong>open to Software / Python Developer roles</strong>. Feel free to reach out via email or LinkedIn, he usually replies within a day.`
+        reply: `Yes — Kashish is currently <strong>open to Software / Python Developer roles</strong>. Feel free to reach out via email or LinkedIn, she usually replies within a day.`
       },
       {
         keys: ['location','based','city','where'],
-        reply: `He's based in <strong>Noida, Uttar Pradesh, India</strong>.`
+        reply: `She's based in <strong>Noida, Uttar Pradesh, India</strong>.`
+      },
+      {
+        keys: ['resume','cv','download','pdf'],
+        reply: `You can download her resume directly from the Resume section, or click <a href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf">here</a> to download it immediately.`
       },
       {
         keys: ['hi','hello','hey','yo'],
@@ -345,7 +662,7 @@
       }
     ];
 
-    const FALLBACK = `I'm just a small demo assistant, so I might not have that answer! Try asking about Kashish's <strong>experience</strong>, <strong>skills</strong>, <strong>projects</strong>, or <strong>contact info</strong> — or reach him directly at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a>.`;
+    const FALLBACK = `I'm just a small demo assistant, so I might not have that answer! Try asking about Kashish's <strong>experience</strong>, <strong>skills</strong>, <strong>projects</strong>, or <strong>contact info</strong> — or reach her directly at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a>.`;
 
     function findReply(text){
       const t = text.toLowerCase();
@@ -376,14 +693,23 @@
       if (t) t.remove();
     }
 
+    window.chatbotService = {
+      sendMessage: function(text, callback) {
+        const delay = 500 + Math.random() * 500;
+        setTimeout(() => {
+          const reply = findReply(text);
+          callback(reply);
+        }, delay);
+      }
+    };
+
     function respondTo(text){
       addMsg(text.replace(/</g,'&lt;'), 'user');
       showTyping();
-      const delay = 500 + Math.random() * 500;
-      setTimeout(() => {
+      window.chatbotService.sendMessage(text, (reply) => {
         hideTyping();
-        addMsg(findReply(text), 'bot');
-      }, delay);
+        addMsg(reply, 'bot');
+      });
     }
 
     toggle.addEventListener('click', () => {
