@@ -10,12 +10,14 @@
 </head>
 <body>
 
+<div class="cursor-glow" id="cursorGlow"></div>
 <div class="grain"></div>
 <div class="blob blob-1"></div>
 <div class="blob blob-2"></div>
 <div class="blob blob-3"></div>
 
 <header>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <nav>
     <div class="logo"><span class="ring">KG</span> Kashish Gupta</div>
     <!-- Mobile Hamburger Menu Toggle -->
@@ -25,7 +27,7 @@
       <span class="hamburger-bar"></span>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="#">Home</a>
+      <a href="#" class="active">Home</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
@@ -151,12 +153,47 @@
           <p>I care about code that ships — clean commits, working demos, and features that real users touch.</p>
         </div>
       </div>
-      <div class="fact-card glass-card">
-        <div class="fact-row"><span>LOCATION</span><span>Noida, Uttar Pradesh, IN</span></div>
-        <div class="fact-row"><span>FOCUS</span><span>Python · AI Voice · Full-Stack</span></div>
-        <div class="fact-row"><span>EDUCATION</span><span>B.Tech CSE, AKS University</span></div>
-        <div class="fact-row"><span>CGPA</span><span>7.46</span></div>
-        <div class="fact-row"><span>STATUS</span><span class="live">Open to opportunities</span></div>
+      
+      <!-- Developer Console / Tabbed Terminal Card -->
+      <div class="console-card glass-card">
+        <div class="console-header">
+          <div class="console-dots">
+            <span class="console-dot dot-red"></span>
+            <span class="console-dot dot-yellow"></span>
+            <span class="console-dot dot-green"></span>
+          </div>
+          <div class="console-tabs">
+            <button class="console-tab active" id="tabJsonBtn">info.json</button>
+            <button class="console-tab" id="tabCliBtn">terminal.sh</button>
+          </div>
+        </div>
+        <div class="console-body">
+          <!-- Tab 1: JSON View -->
+          <div class="console-json" id="consoleJson">{
+  <span class="json-key">"location"</span>: <span class="json-string">"Noida, Uttar Pradesh, IN"</span>,
+  <span class="json-key">"focus"</span>: <span class="json-string">"Python · AI Voice · Full-Stack"</span>,
+  <span class="json-key">"education"</span>: <span class="json-string">"B.Tech CSE, AKS University"</span>,
+  <span class="json-key">"cgpa"</span>: <span class="json-number">7.46</span>,
+  <span class="json-key">"status"</span>: <span class="json-string">"Open to opportunities"</span>
+}</div>
+          
+          <!-- Tab 2: CLI View -->
+          <div class="console-cli" id="consoleCli">
+            <div class="cli-history" id="cliHistory">
+              <div class="cli-line">Type <span style="color:var(--indigo); font-weight:700">help</span> to view available shell commands.</div>
+            </div>
+            <form class="cli-input-row" id="cliForm" autocomplete="off">
+              <span class="cli-prompt-sym">$</span>
+              <input type="text" id="cliInput" placeholder="Enter command..." aria-label="Terminal command input">
+            </form>
+            <div class="cli-chips" id="cliChips">
+              <span class="cli-chip">help</span>
+              <span class="cli-chip">skills</span>
+              <span class="cli-chip">about</span>
+              <span class="cli-chip">clear</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -383,6 +420,137 @@
 </div>
 
 <script>
+  // Pointer Follower glow spring physics
+  (function() {
+    const glow = document.getElementById('cursorGlow');
+    if (!glow || window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let mouseX = 0, mouseY = 0;
+    let glowX = 0, glowY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    function updateGlow() {
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(updateGlow);
+    }
+    updateGlow();
+  })();
+
+  // Scroll Progress and ScrollSpy
+  (function() {
+    const bar = document.getElementById('scrollProgress');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section, header');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const st = h.scrollTop || document.body.scrollTop;
+      const sh = h.scrollHeight || document.body.scrollHeight;
+      const percent = (st / (sh - h.clientHeight)) * 100;
+      if (bar) bar.style.width = percent + '%';
+
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        if (window.scrollY >= top - 180) {
+          current = sec.getAttribute('id') || '';
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (href === '#' && current === '') {
+          link.classList.add('active');
+        } else if (href === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  })();
+
+  // About Developer Console Tab Switches and Interactive CLI shell parser
+  (function() {
+    const tabJsonBtn = document.getElementById('tabJsonBtn');
+    const tabCliBtn = document.getElementById('tabCliBtn');
+    const consoleJson = document.getElementById('consoleJson');
+    const consoleCli = document.getElementById('consoleCli');
+
+    if (tabJsonBtn && tabCliBtn && consoleJson && consoleCli) {
+      tabJsonBtn.addEventListener('click', () => {
+        tabJsonBtn.classList.add('active');
+        tabCliBtn.classList.remove('active');
+        consoleJson.style.display = 'block';
+        consoleCli.classList.remove('active');
+      });
+      tabCliBtn.addEventListener('click', () => {
+        tabCliBtn.classList.add('active');
+        tabJsonBtn.classList.remove('active');
+        consoleJson.style.display = 'none';
+        consoleCli.classList.add('active');
+        const input = document.getElementById('cliInput');
+        if (input) input.focus();
+      });
+    }
+
+    const cliForm = document.getElementById('cliForm');
+    const cliInput = document.getElementById('cliInput');
+    const cliHistory = document.getElementById('cliHistory');
+    const cliChips = document.getElementById('cliChips');
+
+    const cliKB = {
+      'help': 'Available commands:<br>- <b>about</b>: Short intro summary<br>- <b>skills</b>: Core stack details<br>- <b>experience</b>: Career timeline summary<br>- <b>contact</b>: Connect links<br>- <b>clear</b>: Reset logs',
+      'about': 'Kashish Gupta is a Python & Full Stack Developer specializing in AI Voice Assistants (built using Twilio + LiveKit + Deepgram) and MCP workflow automation. Based in Noida, IN.',
+      'skills': 'Languages: Python, JS, HTML, CSS<br>Frameworks: Django, React JS, Node.js<br>AI / Voice: MCP, Twilio, LiveKit, Deepgram, Cartesia',
+      'experience': '1. Junior Developer at QalaLabs (Jul-Aug 2026): Shipped MCP automation + Twilio live call voice agents.<br>2. Python Intern at S O Infotech (Jan-May 2025): Developed core Django databases & APIs.',
+      'contact': 'Email: kg897595@gmail.com<br>Phone: +91 93432 34073<br>LinkedIn: linkedin.com/in/kashish-gupta<br>GitHub: github.com/kashish-67'
+    };
+
+    function processCliCommand(cmdText) {
+      const cleanCmd = cmdText.trim().toLowerCase();
+      if (!cleanCmd) return;
+
+      // Print user command line
+      const lineUser = document.createElement('div');
+      lineUser.className = 'cli-line';
+      lineUser.innerHTML = `<span class="cli-prompt-sym">$</span> ${cmdText.replace(/</g,'&lt;')}`;
+      cliHistory.appendChild(lineUser);
+
+      // Print response
+      if (cleanCmd === 'clear') {
+        cliHistory.innerHTML = '<div class="cli-line">Logs reset. Type <span style="color:var(--indigo); font-weight:700">help</span> to view shell commands.</div>';
+      } else {
+        const lineOut = document.createElement('div');
+        lineOut.className = 'cli-line';
+        const reply = cliKB[cleanCmd] || `Command not found: "${cmdText.replace(/</g,'&lt;')}". Type <b>help</b> for command details.`;
+        lineOut.innerHTML = `<div class="cli-output">${reply}</div>`;
+        cliHistory.appendChild(lineOut);
+      }
+
+      cliHistory.scrollTop = cliHistory.scrollHeight;
+    }
+
+    if (cliForm && cliInput && cliHistory) {
+      cliForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = cliInput.value;
+        processCliCommand(text);
+        cliInput.value = '';
+      });
+    }
+
+    if (cliChips) {
+      cliChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.cli-chip');
+        if (chip) {
+          processCliCommand(chip.textContent);
+        }
+      });
+    }
+  })();
+
   // Mobile navigation drawer toggle
   (function() {
     const toggleBtn = document.getElementById('navToggle');
@@ -510,7 +678,7 @@
 
         ctx.beginPath();
         ctx.arc(x3d, y3d, r3d, 0, Math.PI * 2);
-        // Slate Indigo color mapped to Light Theme variables
+        // Clean Indigo color mapped to Light Theme variables
         ctx.fillStyle = `rgba(79, 70, 229, ${Math.min(1, scale * 0.38)})`;
         ctx.fill();
       }
