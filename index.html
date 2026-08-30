@@ -1633,6 +1633,48 @@
       }
     });
   })();
+
+  // ===== HERO SECTION MOUSE PARALLAX =====
+  (function() {
+    const hero = document.querySelector('.hero');
+    const visualArea = document.querySelector('.hero-visual-area');
+    if (!hero || !visualArea || window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    
+    const layers = [
+      { el: document.querySelector('.profile-card-container'), speed: 8 },
+      { el: document.querySelector('.workspace-monitor-visual'), speed: 4 },
+      { el: document.querySelector('.badge-python'), speed: 14 },
+      { el: document.querySelector('.badge-fastapi'), speed: -12 },
+      { el: document.querySelector('.badge-agent'), speed: 10 },
+      { el: document.querySelector('.badge-livekit'), speed: -16 },
+      { el: document.querySelector('.badge-twilio'), speed: 12 },
+      { el: document.querySelector('.badge-groq'), speed: -10 },
+      { el: document.querySelector('.badge-mysql'), speed: 15 },
+      { el: document.querySelector('.badge-github'), speed: -8 }
+    ];
+    
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left - rect.width / 2;
+      const mouseY = e.clientY - rect.top - rect.height / 2;
+      
+      layers.forEach(layer => {
+        if (layer.el) {
+          const x = (mouseX * layer.speed) / 250;
+          const y = (mouseY * layer.speed) / 250;
+          layer.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        }
+      });
+    });
+    
+    hero.addEventListener('mouseleave', () => {
+      layers.forEach(layer => {
+        if (layer.el) {
+          layer.el.style.transform = 'translate3d(0, 0, 0)';
+        }
+      });
+    });
+  })();
 </script>
 
 </body>
