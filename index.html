@@ -440,8 +440,8 @@
               An end-to-end real-time conversational telephony agent capable of conducting fluid human-like call flows, qualified status checks, and data routes.
             </p>
             <div class="card-links">
-              <button type="button" class="case-study-trigger" data-project="voice-agent">View Case Study →</button>
-              <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub ↗</a>
+              <button type="button" class="case-study-trigger" data-project="voice-agent">View Project &rarr;</button>
+              <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub &rarr;</a>
             </div>
             <div class="card-tags">
               <span class="tag">LiveKit</span><span class="tag coral">Twilio</span><span class="tag">Groq</span><span class="tag coral">Deepgram</span><span class="tag">Cartesia</span>
@@ -456,7 +456,7 @@
         <!-- Zoom hover image box -->
         <div class="project-image-box">
           <div class="project-overlay">
-            <span>View Case Study →</span>
+            <span>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </div>
           <!-- Canvas drawing mock representation overlay if image is missing -->
           <div class="profile-placeholder" style="height: 100%;">
@@ -471,9 +471,9 @@
           </div>
           <p>A personal AI voice assistant enabling real-time voice input & output conversations, with multiple selectable AI personalities — Jarvis, Teacher, Interviewer, Friendly Assistant.</p>
           <div class="card-links">
-            <button type="button" class="case-study-trigger" data-project="voice-assistant">View Case Study →</button>
-            <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+            <button type="button" class="case-study-trigger" data-project="voice-assistant">View Project &rarr;</button>
+            <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub &rarr;</a>
+            <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo &rarr;</a>
           </div>
           <div class="card-tags">
             <span class="tag">React JS</span><span class="tag coral">Node.js</span><span class="tag">LiveKit</span><span class="tag coral">Firebase</span>
@@ -487,7 +487,7 @@
         <!-- Zoom hover image box -->
         <div class="project-image-box">
           <div class="project-overlay">
-            <span>View Case Study →</span>
+            <span>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
           </div>
           <div class="profile-placeholder" style="height: 100%;">
             <div class="avatar-logo" style="width: 44px; height: 44px; font-size: 18px; background: var(--coral);">BP</div>
@@ -501,7 +501,7 @@
           </div>
           <p>A personal blogging application with email popup sign-in, letting users write, publish, and delete their own blog posts and thoughts.</p>
           <div class="card-links">
-            <button type="button" class="case-study-trigger" data-project="blog-platform">View Case Study →</button>
+            <button type="button" class="case-study-trigger" data-project="blog-platform">View Project &rarr;</button>
             <span style="color:var(--text-mute); font-weight:555; font-size: 13px;">Personal project</span>
           </div>
           <div class="card-tags">
@@ -1286,8 +1286,8 @@
         const y = e.clientY - rect.top;
         const xc = rect.width / 2;
         const yc = rect.height / 2;
-        const angleX = (yc - y) / 18; 
-        const angleY = (x - xc) / 18;
+        const angleX = ((yc - y) / yc) * 3; 
+        const angleY = ((x - xc) / xc) * 3;
         
         card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.015, 1.015, 1.015)`;
       });
