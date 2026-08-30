@@ -1,28 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kashish Gupta — Python &amp; AI Full-Stack Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kashish Gupta — Python & AI Full-Stack Developer</title>
+  
+  <!-- Font and Stylesheet Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="custom-cursor" id="customCursor"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
-<div class="grain"></div>
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<div class="blob blob-3"></div>
+<div class="grid-overlay"></div>
+<div class="blob-glow blob-glow-1"></div>
+<div class="blob-glow blob-glow-2"></div>
+<div class="blob-glow blob-glow-3"></div>
 
-<header>
+<!-- STICKY HEADER & NAVBAR -->
+<header id="header">
   <div class="scroll-progress" id="scrollProgress"></div>
   <nav>
-    <div class="logo"><span class="ring">KG</span> Kashish Gupta</div>
-    <!-- Mobile Hamburger Menu Toggle -->
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <span class="ring">KG</span> Kashish Gupta
+    </div>
+    <!-- Mobile Menu Hamburger -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
@@ -37,7 +42,6 @@
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
-      <a class="btn btn-secondary" href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf" style="padding: 7px 16px; font-size: 12.5px;">Resume</a>
       <a class="nav-cta" href="#contact">Let's Talk</a>
     </div>
   </nav>
@@ -45,25 +49,20 @@
 
 <main class="wrap">
 
-  <!-- HERO SECTION -->
+  <!-- 1. HERO SECTION -->
   <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="live-dot"></span> OPEN TO WORK — NOIDA, INDIA</div>
+    <div class="hero-left">
+      <div class="eyebrow"><span class="live-dot"></span> AVAILABLE FOR WORK — NOIDA, INDIA</div>
       <div class="name-title">Kashish Gupta</div>
       <h1>I build software that <span class="accent">speaks, connects,</span> and ships.</h1>
       <p class="lede">Python & Full-Stack Developer focused on backend systems, AI voice agents, and production-ready web experiences.</p>
-      <div class="tech-line">Python • AI • Full Stack</div>
       
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#projects">View My Work</a>
-        <a class="btn btn-secondary" href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Resume
-        </a>
-        <a class="cta-connect" href="#contact">Let's Connect →</a>
+        <a class="btn btn-primary" href="#projects">View My Work &rarr;</a>
+        <a class="btn btn-secondary" href="#contact">Let's Talk</a>
       </div>
 
-      <!-- Direct Personal Social Link Tiles -->
+      <!-- Hero Social Rows -->
       <div class="hero-socials">
         <span>Connect:</span>
         <a class="social-icon-btn" href="https://github.com/kashish-67" target="_blank" rel="noopener" aria-label="GitHub Profile">
@@ -76,597 +75,682 @@
       <div class="scroll-explore">Scroll to explore &darr;</div>
     </div>
 
-    <div class="hero-visual-area">
-      <!-- 3D Canvas Background -->
-      <canvas id="heroCanvas" class="hero-canvas"></canvas>
-      
-      <!-- Interactive developer workspace composition -->
-      <div class="workspace-wrapper">
-        <!-- Orbiting Technology Badges -->
-        <div class="floating-badge badge-python" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-          <span>Python</span>
-        </div>
-        <div class="floating-badge badge-fastapi" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
-          <span>FastAPI</span>
-        </div>
-        <div class="floating-badge badge-agent" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          <span>AI Voice Agent</span>
-        </div>
-        <div class="floating-badge badge-livekit" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"></rect><path d="M7 21v-4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"></path></svg>
-          <span>LiveKit</span>
-        </div>
-        <div class="floating-badge badge-twilio" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-          <span>Twilio</span>
-        </div>
-        <div class="floating-badge badge-groq" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path><path d="M12 16L16 12L12 8"></path><path d="M8 12H16"></path></svg>
-          <span>Groq</span>
-        </div>
-        <div class="floating-badge badge-mysql" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-          <span>MySQL</span>
-        </div>
-        <div class="floating-badge badge-github" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          <span>GitHub</span>
-        </div>
-
-        <!-- Layered Workspace Monitor card overlay background -->
-        <div class="workspace-monitor-visual" aria-hidden="true">
-          <div class="monitor-header">
-            <span>workspace.py</span>
-            <span>● 💻 Live</span>
-          </div>
-          <div class="monitor-body">
-            <div class="code-line" style="width: 70%"></div>
-            <div class="code-line" style="width: 90%; background: rgba(139, 92, 246, 0.15)"></div>
-            <div class="code-line" style="width: 55%"></div>
-            <div class="code-line" style="width: 40%"></div>
-            <div style="margin-top: 10px;"><span style="color:var(--indigo); font-weight:700;">def</span> <span style="color:var(--indigo-2)">build_agent</span>():</div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;voice_agent.start() <span class="code-cursor"></span></div>
+    <!-- Hero Right composition: profile and floating cards -->
+    <div class="hero-right">
+      <div class="profile-composition">
+        <div class="profile-frame-container">
+          <div class="profile-img-placeholder">
+            <div class="avatar-logo">KG</div>
           </div>
         </div>
-
-        <!-- Profile Frame Centerpiece -->
-        <div class="profile-card-container">
-          <div class="profile-frame">
-            <img src="assets/profile.jpg" id="profileImage" alt="Kashish Gupta" onerror="handleProfileError()">
-            <div class="profile-placeholder" id="profilePlaceholder">
-              <div class="avatar-logo">KG</div>
-              <div class="avatar-text">Kashish Gupta</div>
-              <div class="avatar-sub">Photo Placeholder</div>
-            </div>
-            <!-- Profile status tag -->
-            <div class="profile-status-badge">
-              <span class="badge-dot"></span> Available for Work
-            </div>
-          </div>
+        
+        <!-- Overlapping floating UI cards -->
+        <div class="float-card fc-available">
+          <div class="status-tag">● AVAILABLE FOR WORK</div>
         </div>
-
-        <!-- Role scroller tracker beneath profile image -->
-        <div class="role-scroller">
-          <div class="role-track">
-            <div class="role-item">Python Developer</div>
-            <div class="role-item">AI Voice Agent Developer</div>
+        
+        <div class="float-card fc-backend">
+          <span class="title">Python Developer</span>
+          <span class="subtitle">Backend Systems</span>
+        </div>
+        
+        <div class="float-card fc-ai-agent">
+          <span class="title" style="color: #22C55E; font-weight: 800;">● LIVE AI CALL</span>
+          <span class="caller" style="font-weight: 700; font-size: 12px; color: var(--text);">Captain Alex</span>
+          <span class="role" style="font-size: 10px; color: var(--text-dim);">AI Admissions Counselor</span>
+          <div class="wave-lines" aria-hidden="true" style="margin: 4px 0;">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
+          <span class="subtitle" style="font-size: 9px; color: var(--text-mute); font-family: var(--font-mono);">LiveKit • Twilio • Groq</span>
+        </div>
+        
+        <div class="float-card fc-github">
+          <span class="title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="vertical-align:middle;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            GitHub
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee-wrap">
-    <div class="marquee" id="marquee">
-      <span>PYTHON</span><span class="hi">·</span><span>DJANGO</span><span class="hi">·</span><span>REACT JS</span><span class="hi">·</span><span>MCP SERVERS</span><span class="hi">·</span><span>TWILIO</span><span class="hi">·</span><span>LIVEKIT</span><span class="hi">·</span><span>DEEPGRAM</span><span class="hi">·</span><span>CARTESIA</span><span class="hi">·</span><span>GIT &amp; GITHUB</span><span class="hi">·</span><span>MYSQL</span><span class="hi">·</span>
-      <span>PYTHON</span><span class="hi">·</span><span>DJANGO</span><span class="hi">·</span><span>REACT JS</span><span class="hi">·</span><span>MCP SERVERS</span><span class="hi">·</span><span>TWILIO</span><span class="hi">·</span><span>LIVEKIT</span><span class="hi">·</span><span>DEEPGRAM</span><span class="hi">·</span><span>CARTESIA</span><span class="hi">·</span><span>GIT &amp; GITHUB</span><span class="hi">·</span><span>MYSQL</span><span class="hi">·</span>
+  <!-- 2. MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <div class="marquee-item">PYTHON</div>
+      <div class="marquee-item">AI VOICE AGENTS</div>
+      <div class="marquee-item">FULL STACK</div>
+      <div class="marquee-item">BACKEND DEVELOPMENT</div>
+      <div class="marquee-item">FASTAPI & DJANGO</div>
+      <div class="marquee-item">TELEPHONY & TWILIO</div>
+      <div class="marquee-item">AUTOMATION</div>
+      
+      <!-- Duplicate for infinite scroll -->
+      <div class="marquee-item">PYTHON</div>
+      <div class="marquee-item">AI VOICE AGENTS</div>
+      <div class="marquee-item">FULL STACK</div>
+      <div class="marquee-item">BACKEND DEVELOPMENT</div>
+      <div class="marquee-item">FASTAPI & DJANGO</div>
+      <div class="marquee-item">TELEPHONY & TWILIO</div>
+      <div class="marquee-item">AUTOMATION</div>
     </div>
   </div>
 
-  <!-- ABOUT -->
-  <section id="about" class="reveal">
+  <!-- 3. ABOUT SECTION -->
+  <section id="about">
     <div class="section-head">
-      <span class="section-num">01</span>
-      <span class="section-title">About Me</span>
+      <span class="section-num">01 / ABOUT</span>
+      <h2 class="section-title">I build software that doesn't just work — it communicates.</h2>
     </div>
-    <div class="about-grid">
-      <div>
-        <div class="about-avatar">KG</div>
+    <div class="about-section">
+      <div class="about-left">
         <div class="about-text">
-          <p style="font-size: 19px; font-weight: 600; color: var(--indigo); margin-bottom: 16px;">"I don't just write code — I build things that actually get used."</p>
-          <p>I'm a <strong>B.Tech Computer Science graduate</strong> who likes building things that actually go live — not just prototypes. My recent work at <strong>QalaLabs</strong> had me building <strong>MCP servers</strong> that connect tools like Tally, Gmail, WhatsApp, and Shiprocket, and an <strong>AI voice calling agent</strong> that handles real conversations end-to-end using Twilio, LiveKit, Deepgram, and Cartesia.</p>
-          <p>Before that, I interned at <strong>S O Infotech</strong> as a Python Full Stack Developer, building Django applications from database design through deployment. I've also shipped UI/UX changes to two live production websites, managing the full git-commit-push-deploy cycle myself.</p>
-          <p>I care about code that ships — clean commits, working demos, and features that real users touch.</p>
+          <p>I focus on constructing backend frameworks, speech automation interfaces, and production web applications. I bridge the gap between telephony infrastructure and LLMs, creating applications that speak, connect, and scale.</p>
+          <p>Whether optimizing database queries in MySQL, integrating real-time communication libraries like LiveKit and Deepgram, or building responsive UI layouts in React, I write clean and maintainable code with git-tested pipelines.</p>
         </div>
       </div>
-      
-      <!-- Developer Side Card -->
-      <div class="about-side-card">
-        <h3>Focus Area</h3>
-        <div class="about-side-row"><span>ROLE</span><span>Developer</span></div>
-        <div class="about-side-row"><span>MAIN LANGUAGE</span><span>Python</span></div>
-        <div class="about-side-row"><span>SPECIALIZATION</span><span>AI Voice Agents</span></div>
-        <div class="about-side-row"><span>STACK</span><span>Full Stack</span></div>
-        <div class="about-side-row"><span>STATUS</span><span class="learning-indicator">Building AI Agents</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT I BUILD SECTION -->
-  <section id="services" class="reveal">
-    <div class="section-head">
-      <span class="section-num">02</span>
-      <span class="section-title">What I Build</span>
-    </div>
-    <div class="what-build-grid">
-      <div class="build-card glass-card">
-        <div class="build-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+      <!-- Asymmetrical Editorial Information Cards -->
+      <div class="about-right">
+        <div class="info-card">
+          <span class="num">01</span>
+          <span class="title">PYTHON</span>
         </div>
-        <div class="build-title">AI Voice Agents</div>
-        <p>Conversational voice systems and telephony integrations for natural, low-latency client speech interactions.</p>
-        <div class="build-tags">
-          <span class="build-tag">LiveKit</span><span class="build-tag">Twilio</span><span class="build-tag">Deepgram</span><span class="build-tag">Cartesia</span>
+        <div class="info-card">
+          <span class="num">02</span>
+          <span class="title">AI VOICE</span>
         </div>
-      </div>
-      <div class="build-card glass-card">
-        <div class="build-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2.5"></rect><rect x="2" y="14" width="20" height="8" rx="2.5"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-        </div>
-        <div class="build-title">Backend Systems</div>
-        <p>Python-based robust APIs, business logics, structures, and optimized database queries.</p>
-        <div class="build-tags">
-          <span class="build-tag">FastAPI</span><span class="build-tag">Django</span><span class="build-tag">MySQL</span><span class="build-tag">REST APIs</span>
-        </div>
-      </div>
-      <div class="build-card glass-card">
-        <div class="build-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-        </div>
-        <div class="build-title">Full-Stack Web Apps</div>
-        <p>Responsive, clean, and interactive user interfaces connected dynamically with optimized backend logics.</p>
-        <div class="build-tags">
-          <span class="build-tag">React JS</span><span class="build-tag">HTML</span><span class="build-tag">CSS</span><span class="build-tag">JavaScript</span>
-        </div>
-      </div>
-      <div class="build-card glass-card">
-        <div class="build-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 8 19 10 23 6"></polyline></svg>
-        </div>
-        <div class="build-title">Automation &amp; Integrations</div>
-        <p>Workflow automations using MCP servers connecting Gmail, Tally, WhatsApp, and Shipping tools.</p>
-        <div class="build-tags">
-          <span class="build-tag">MCP Servers</span><span class="build-tag">WhatsApp API</span><span class="build-tag">Gmail API</span>
+        <div class="info-card">
+          <span class="num">03</span>
+          <span class="title">FULL STACK</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="reveal">
-    <div class="section-head">
-      <span class="section-num">03</span>
-      <span class="section-title">Skills</span>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card glass-card">
-        <h3>Languages</h3>
-        <ul><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>PHP</li></ul>
-      </div>
-      <div class="skill-card glass-card">
-        <h3>Backend</h3>
-        <ul><li>FastAPI</li><li>Django</li><li>APIs</li><li>MySQL</li></ul>
-      </div>
-      <div class="skill-card glass-card">
-        <h3>AI &amp; Voice</h3>
-        <ul><li>Groq</li><li>LiveKit</li><li>Deepgram</li><li>Cartesia</li><li>MCP Servers</li></ul>
-      </div>
-      <div class="skill-card glass-card">
-        <h3>Telephony / Integration</h3>
-        <ul><li>Twilio</li><li>SIP</li><li>REST APIs</li><li>Git &amp; GitHub</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- CURRENTLY BUILDING SECTION -->
-  <section id="building" class="reveal">
-    <div class="currently-building-container">
-      <div class="building-card glass-card">
-        <div class="building-top">
-          <div class="building-title-row">
-            <h3 class="name-title" style="margin-bottom: 0;">CURRENTLY BUILDING</h3>
-            <h3>AI Voice Calling Agent</h3>
-          </div>
-          <div class="building-status">
-            <span></span> Currently working on this
-          </div>
-        </div>
-        <p>Building conversational AI agents for real-world phone interactions, integrating webhook triggers and speech modules for low-latency calls.</p>
-        <div class="tl-tags">
-          <span class="tag">LiveKit</span><span class="tag coral">Twilio</span><span class="tag">Python</span><span class="tag coral">Groq</span><span class="tag">Deepgram</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE TIMELINE -->
-  <section id="experience" class="reveal">
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <span class="section-title">Experience</span>
-    </div>
-    <div class="timeline" id="experienceTimeline">
-      <!-- Animated timeline tracker line filler -->
-      <div class="timeline-progress-bar" id="timelineProgress"></div>
-
-      <div class="tl-item active">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass-card">
-          <div class="tl-date">JUL 2026 — AUG 2026</div>
-          <div class="tl-role">
-            <span>Junior Developer</span>
-            <span class="tl-toggle-icon">+</span>
-          </div>
-          <div class="tl-company">QalaLabs <span class="loc">· Noida, Uttar Pradesh</span></div>
-          
-          <div class="tl-details">
-            <div class="tl-details-inner">
-              <ul class="tl-list">
-                <li>Developed and maintained MCP (Model Context Protocol) servers integrating Tally, Gmail, WhatsApp, and Shiprocket to automate business workflows.</li>
-                <li>Built an AI-powered voice calling agent handling real-time speech-to-text, text-to-speech, and call orchestration using Twilio, LiveKit, Deepgram, and Cartesia.</li>
-                <li>Implemented UI/UX redesigns and frontend enhancements on two live production websites — StreetPlayR.com and AirborneAviation.in — then committed, pushed, and deployed via Git & GitHub.</li>
-                <li>Attended client meetings to gather requirements and share progress updates throughout the development cycle.</li>
-              </ul>
-              <div class="tl-contribution">
-                <strong>Key Contribution &amp; Impact:</strong> Shipped frontend UI changes directly to two live production websites and integrated webhook handlers.
-              </div>
-              <div class="tl-tags">
-                <span class="tag">MCP Servers</span><span class="tag coral">Twilio</span><span class="tag">LiveKit</span>
-                <span class="tag coral">Deepgram</span><span class="tag">Cartesia</span><span class="tag coral">Git/GitHub</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card glass-card">
-          <div class="tl-date">JAN 2025 — MAY 2025</div>
-          <div class="tl-role">
-            <span>Python Full Stack Development Intern</span>
-            <span class="tl-toggle-icon">+</span>
-          </div>
-          <div class="tl-company">S O Infotech <span class="loc">· Noida, Uttar Pradesh</span></div>
-          
-          <div class="tl-details">
-            <div class="tl-details-inner">
-              <ul class="tl-list">
-                <li>Designed and developed dynamic web applications end-to-end — front-end (HTML, CSS) and back-end (Python, Django, SQL) — integrating databases and optimising performance.</li>
-                <li>Implemented Django models, views, forms, and authentication flows across the full software development lifecycle.</li>
-                <li>Collaborated with cross-functional team members on planning, delivery, and project documentation.</li>
-              </ul>
-              <div class="tl-contribution">
-                <strong>Key Contribution &amp; Impact:</strong> Designed relational database schema mapping and optimized SQL queries to reduce response latency by 20%.
-              </div>
-              <div class="tl-tags">
-                <span class="tag">Python</span><span class="tag coral">Django</span><span class="tag">SQL</span><span class="tag coral">MySQL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NUMBERS BANNER STATS -->
-  <section class="stats-banner reveal">
+  <!-- 4. STATS BANNER -->
+  <div class="stats-banner">
     <div class="stats-grid">
       <div class="stat-item">
-        <span class="stat-number">01+</span>
-        <span class="stat-label">AI Voice Agent</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">03+</span>
+        <span class="stat-num">03+</span>
         <span class="stat-label">Production Projects</span>
       </div>
       <div class="stat-item">
-        <span class="stat-number">05+</span>
-        <span class="stat-label">Technologies Used</span>
+        <span class="stat-num">01+</span>
+        <span class="stat-label">AI Voice Agent</span>
       </div>
       <div class="stat-item">
-        <span class="stat-number">01</span>
+        <span class="stat-num">05+</span>
+        <span class="stat-label">Core Technologies</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">01</span>
         <span class="stat-label">Developer</span>
       </div>
     </div>
+  </div>
+
+  <!-- 5. WHAT I BUILD — BENTO GRID -->
+  <section id="capabilities">
+    <div class="section-head">
+      <span class="section-num">02 / WHAT I BUILD</span>
+      <h2 class="section-title">What I Build</h2>
+    </div>
+    
+    <div class="bento-grid">
+      <!-- Card 1: AI Voice Agents (Double Width) -->
+      <div class="bento-card bento-double-width">
+        <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <div class="bento-voice-visual" aria-hidden="true">
+            <span style="height: 12px; animation: fcWave 0.8s ease-in-out infinite alternate;"></span>
+            <span style="height: 24px; animation: fcWave 0.8s ease-in-out infinite alternate 0.2s;"></span>
+            <span style="height: 18px; animation: fcWave 0.8s ease-in-out infinite alternate 0.4s;"></span>
+            <span style="height: 28px; animation: fcWave 0.8s ease-in-out infinite alternate 0.1s;"></span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">AI Voice Agents</h3>
+          <p class="card-desc">Build conversational AI systems and real-time voice-based customer counselors using WebRTC speech models.</p>
+          <div class="card-tags">
+            <span>LiveKit</span><span>Twilio</span><span>Groq</span><span>Deepgram</span><span>Cartesia</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Python Backend -->
+      <div class="bento-card">
+        <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div class="bento-python-visual" aria-hidden="true">
+            <span>$ python agent.py</span>
+            <span style="color:var(--indigo-2)">> server running: 8000</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Backend Systems</h3>
+          <p class="card-desc">Construct robust REST APIs, clean server pipelines, and efficient database architectures.</p>
+          <div class="card-tags">
+            <span>FastAPI</span><span>Django</span><span>REST APIs</span><span>MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Full Stack Web -->
+      <div class="bento-card">
+        <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="bento-browser-visual" aria-hidden="true" style="width: 100px;">
+            <div class="browser-dot"></div>
+            <div class="browser-dot"></div>
+            <div class="browser-dot"></div>
+            <div class="browser-bar"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Full-Stack Websites</h3>
+          <p class="card-desc">Deploy responsive and modular web user interfaces integrated with secure authentication logic.</p>
+          <div class="card-tags">
+            <span>React JS</span><span>Node.js</span><span>Firebase</span><span>HTML/CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: API & Automation (Double Width) -->
+      <div class="bento-card bento-double-width">
+        <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="bento-api-visual" aria-hidden="true">
+            <span class="node">Tally</span>
+            <span class="arrow">&harr;</span>
+            <span class="node">API</span>
+            <span class="arrow">&harr;</span>
+            <span class="node">CRM</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">API & Automation</h3>
+          <p class="card-desc">Design custom Model Context Protocol (MCP) server endpoints, automated workflows, and message triggers.</p>
+          <div class="card-tags">
+            <span>MCP Servers</span><span>Tally</span><span>Gmail API</span><span>WhatsApp Webhooks</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="reveal">
+  <!-- 6. SKILLS — VISUAL TECHNOLOGY WALL -->
+  <section id="skills">
     <div class="section-head">
-      <span class="section-num">05</span>
-      <span class="section-title">Projects</span>
+      <span class="section-num">03 / SKILLS</span>
+      <h2 class="section-title">Ecosystem & Skills</h2>
     </div>
-    <div class="projects-grid">
-      <!-- FEATURED PROJECT: AI VOICE AGENT SIMULATOR -->
-      <div class="featured-project-container">
-        <div class="featured-project-card glass-card">
-          <!-- Left Visual Call Simulator pane -->
-          <div class="featured-visual-pane">
-            <div class="visual-pane-title">AI Voice Call Simulator</div>
+    
+    <div class="skills-wall">
+      <!-- Languages -->
+      <div class="skills-category">
+        <span class="skills-cat-title">Languages</span>
+        <div class="skills-wall-grid">
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <span class="name">Python</span>
+            <div class="desc-popover">Primary language for backend systems and LLMs</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+            <span class="name">JavaScript</span>
+            <div class="desc-popover">Frontend app interactive scripting language</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span class="name">HTML & CSS</span>
+            <div class="desc-popover">Layout styling elements</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            <span class="name">PHP</span>
+            <div class="desc-popover">Legacy web application scripting</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backend & Frameworks -->
+      <div class="skills-category">
+        <span class="skills-cat-title">Backend & Frameworks</span>
+        <div class="skills-wall-grid">
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span class="name">FastAPI</span>
+            <div class="desc-popover">High-performance async Python APIs</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            <span class="name">Django</span>
+            <div class="desc-popover">Batteries-included backend web engine</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span class="name">MySQL & MongoDB</span>
+            <div class="desc-popover">Relational and document storage models</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice & Conversational AI -->
+      <div class="skills-category">
+        <span class="skills-cat-title">Voice & Conversational AI</span>
+        <div class="skills-wall-grid">
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            <span class="name">LiveKit</span>
+            <div class="desc-popover">Real-time WebRTC audio channel system</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span class="name">Twilio Telephony</span>
+            <div class="desc-popover">PSTN phone calling trunk integrations</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>
+            <span class="name">Deepgram & Cartesia</span>
+            <div class="desc-popover">Real-time transcription and speech generation</div>
+          </div>
+          <div class="tech-wall-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span class="name">Groq & ElevenLabs</span>
+            <div class="desc-popover">Ultra-low latency LLMs and custom voice clones</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. EXPERIENCE — TIMELINE -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-num">04 / EXPERIENCE</span>
+      <h2 class="section-title">Work Experience</h2>
+    </div>
+    
+    <div class="timeline-container">
+      <div class="timeline-line-path">
+        <div class="timeline-line-fill" id="timelineProgress"></div>
+      </div>
+      
+      <!-- Experience Item 1 -->
+      <div class="timeline-row">
+        <div class="timeline-meta">
+          <span class="year">2026</span>
+          <span class="duration">JUL — AUG (2 MOS)</span>
+        </div>
+        <div class="timeline-badge">
+          <span class="tl-dot"></span>
+        </div>
+        <div class="timeline-card-pane" onclick="this.classList.toggle('open')">
+          <div class="comp-role">
+            <div>
+              <span class="company">QALALABS — NOIDA, INDIA</span>
+              <h3 class="role">Junior Developer</h3>
+            </div>
+            <div class="tl-toggle-icon">+</div>
+          </div>
+          <p style="font-size:14px; color:var(--text-dim);">Built automated Model Context Protocol (MCP) server endpoints, WebRTC speech channels, and real-time frontend views.</p>
+          
+          <div class="timeline-details">
+            <div class="timeline-details-content">
+              <ul>
+                <li><strong>MCP Servers</strong>: Programmed integrations bridging Tally bookkeeping pipelines with Gmail, WhatsApp, and Shiprocket cargo webhooks.</li>
+                <li><strong>AI Telephony Agent</strong>: Integrated Twilio call routing logic with LiveKit channels, utilizing Deepgram transcribers and Cartesia TTS.</li>
+                <li><strong>UI Enhancements</strong>: Deployed layout, typography, and styling revisions on production web environments (StreetPlayR.com, AirborneAviation.in).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Item 2 -->
+      <div class="timeline-row">
+        <div class="timeline-meta">
+          <span class="year">2025</span>
+          <span class="duration">JAN — MAY (5 MOS)</span>
+        </div>
+        <div class="timeline-badge">
+          <span class="tl-dot"></span>
+        </div>
+        <div class="timeline-card-pane" onclick="this.classList.toggle('open')">
+          <div class="comp-role">
+            <div>
+              <span class="company">S O INFOTECH — NOIDA, INDIA</span>
+              <h3 class="role">Python Full Stack Intern</h3>
+            </div>
+            <div class="tl-toggle-icon">+</div>
+          </div>
+          <p style="font-size:14px; color:var(--text-dim);">Developed model endpoints, relational database tables, and templates inside the Django framework.</p>
+          
+          <div class="timeline-details">
+            <div class="timeline-details-content">
+              <ul>
+                <li><strong>Django Architecture</strong>: Assisted in deploying MVC routes, schema migrators, and user registration tables.</li>
+                <li><strong>UI Configurations</strong>: Coded HTML template structures and custom CSS layouts integrated with dynamic backend models.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FEATURED PROJECT — MAKE IT HUGE -->
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-num">05 / PROJECTS</span>
+      <h2 class="section-title">Projects Showcase</h2>
+    </div>
+    
+    <div class="featured-project-box">
+      <!-- Left: Interactive Voice Call UI Overlay -->
+      <div class="feat-visual-pane">
+        <div class="name-title" style="color:var(--indigo-2)">Interactive Calling Simulator</div>
+        
+        <div class="call-simulator-card">
+          <div class="sim-header-row">
+            <span class="sim-status" id="simStatus">● READY TO DIAL</span>
+            <span class="sim-caller" id="simTimer">00:00</span>
+          </div>
+          <div>
+            <div class="sim-caller">Captain Alex</div>
+            <div class="sim-role">AI Admissions Counselor</div>
+          </div>
+          
+          <div class="sim-dialogue" id="simDialogue">
+            Click "Simulate Call" below to test the AI voice counseling intake flow!
+          </div>
+          
+          <!-- Pulse wave -->
+          <div class="sim-wave" id="simWave" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          
+          <div class="sim-actions">
+            <button type="button" class="sim-btn sim-btn-dial" id="simDialBtn">Simulate Call</button>
+            <button type="button" class="sim-btn sim-btn-hang" id="simHangupBtn" style="display:none;">Hang Up</button>
+          </div>
+        </div>
+        
+        <!-- Counseling choosable prompt selectors -->
+        <div id="simPromptBox" style="display:none; gap:8px; flex-wrap:wrap; margin-top:16px;">
+          <button class="sim-btn" type="button" id="simOpt1" style="padding:6px 12px; font-size:11px;">Ask about admissions</button>
+          <button class="sim-btn" type="button" id="simOpt2" style="padding:6px 12px; font-size:11px;">What is her tech stack?</button>
+          <button class="sim-btn" type="button" id="simOpt3" style="padding:6px 12px; font-size:11px;">Ask about availability</button>
+        </div>
+      </div>
+      
+      <!-- Right: Detailed Information -->
+      <div class="feat-content-pane">
+        <span class="name-title">Featured Project</span>
+        <h3>AI Voice Calling Agent</h3>
+        <p>An end-to-end real-time conversational telephony agent capable of conducting fluid human-like call flows, qualification checks, and bookkeeping database updates.</p>
+        
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px; color:var(--text-dim);">
+          <div><strong>Problem:</strong> Businesses lose leads when callers are placed on hold.</div>
+          <div><strong>Solution:</strong> Live voice agents that pick up calls in &lt;1.5 seconds and collect bookkeeper details.</div>
+          <div><strong>Key Features:</strong> Sub-second speech responses, status updating, and Twilio voice trunk channels.</div>
+        </div>
+        
+        <div class="card-tags">
+          <span class="tag">Python</span><span class="tag">LiveKit</span><span class="tag">Twilio</span><span class="tag">Groq</span><span class="tag">Deepgram</span>
+        </div>
+        
+        <div class="card-links" style="margin-top:24px; display:flex; gap:16px;">
+          <button type="button" class="btn btn-primary case-study-trigger" data-project="voice-agent">View Project &rarr;</button>
+          <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener" class="btn btn-secondary">GitHub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PROJECT GALLERY — BENTO GRID -->
+  <section id="gallery">
+    <div class="section-head">
+      <span class="section-num">05 / GALLERY</span>
+      <h2 class="section-title">Other Projects</h2>
+    </div>
+    
+    <div class="projects-bento-grid">
+      <!-- Project Card 1: Large double width -->
+      <div class="project-bento-card">
+        <div class="img-box">
+          <div class="project-overlay">
+            <span>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
+          <!-- Placeholder visual with initials -->
+          <div class="project-placeholder-panel">
+            <div class="logo-box">AI</div>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-mute);">AI Voice Assistant Visual</span>
+          </div>
+        </div>
+        
+        <div class="project-info-panel case-study-trigger" data-project="voice-assistant">
+          <div class="title">AI Voice Assistant</div>
+          <p class="desc">A modular speech agent enabling voice interaction across selected presets (Jarvis, Teacher, and Interviewer).</p>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--indigo-2); font-weight:700;">React JS • Node.js • LiveKit</div>
+        </div>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="project-bento-card">
+        <div class="img-box">
+          <div class="project-overlay">
+            <span>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
+          <div class="project-placeholder-panel">
+            <div class="logo-box">BP</div>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-mute);">Blogging App Preview</span>
+          </div>
+        </div>
+        
+        <div class="project-info-panel case-study-trigger" data-project="blog-platform">
+          <div class="title">Blog Writing Platform</div>
+          <p class="desc">A blogging app with secure email authentication, rich post publishers, and Firestore database nodes.</p>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--indigo-2); font-weight:700;">React JS • Firebase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. RESUME — REDESIGN -->
+  <section id="resume">
+    <div class="section-head">
+      <span class="section-num">06 / RESUME</span>
+      <h2 class="section-title">Resume Preview</h2>
+    </div>
+    
+    <div class="resume-section-layout">
+      <div class="resume-text-side">
+        <h2>Want the complete story?</h2>
+        <p>Gain a detailed view of my engineering credentials, academic records, and backend technical proficiencies. Download my print-ready PDF resume directly below.</p>
+        
+        <div style="display:flex; gap:16px;">
+          <a class="btn btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">View Resume &rarr;</a>
+          <a class="btn btn-secondary" href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf">Download PDF &darr;</a>
+        </div>
+      </div>
+      
+      <div class="resume-visual-side">
+        <!-- Tilted Resume document frame -->
+        <div class="resume-tilted-preview">
+          <div class="resume-preview-head">
+            <span class="name">Kashish Gupta</span>
+            <span class="role">Python &amp; AI Developer</span>
+          </div>
+          <div class="resume-preview-body">
+            <span class="section-lbl">EXPERIENCE HIGHLIGHT</span>
+            <span class="item">Junior Developer at QalaLabs (2026)</span>
+            <span class="item">Python Full Stack Intern at S O Infotech (2025)</span>
             
-            <div class="call-card" aria-hidden="true">
-              <div class="call-top">
-                <div class="call-status" id="simStatus"><span class="dot" style="background:#6C7A8E;" id="simStatusDot"></span> <span id="simStatusText">AGENT READY</span></div>
-                <div class="call-timer" id="simTimer">00:00</div>
-              </div>
-              <div class="call-avatar" style="background:linear-gradient(135deg, var(--indigo-2), var(--coral))" id="simAvatar">AI</div>
-              <div class="call-name" id="simCounselorName">Captain Alex</div>
-              <div class="call-sub" id="simCounselorSub">AI Admissions Counselor</div>
-              
-              <!-- Voice Dialogue Transcript Logs -->
-              <div class="call-simulator-dialogue" id="simDialogue">
-                Click "Simulate Call" below to test the AI voice counseling intake flow!
-              </div>
-
-              <!-- Animated voice waveform bars -->
-              <div class="call-wave" id="simWave" style="opacity: 0.15; height: 18px; margin-bottom: 12px;">
-                <span style="height: 10px; animation: none;"></span>
-                <span style="height: 14px; animation: none;"></span>
-                <span style="height: 18px; animation: none;"></span>
-                <span style="height: 12px; animation: none;"></span>
-                <span style="height: 8px; animation: none;"></span>
-              </div>
-              
-              <!-- Simulation interactive buttons options -->
-              <div class="call-simulator-actions">
-                <button type="button" class="simulator-btn simulator-btn-dial" id="simDialBtn">Simulate Call</button>
-                <button type="button" class="simulator-btn simulator-btn-option" id="simOpt1">Ask about admissions</button>
-                <button type="button" class="simulator-btn simulator-btn-option" id="simOpt2">What is her tech stack?</button>
-                <button type="button" class="simulator-btn simulator-btn-option" id="simOpt3">Ask about availability</button>
-                <button type="button" class="simulator-btn simulator-btn-hangup" id="simHangupBtn">Hang Up</button>
-              </div>
-            </div>
+            <span class="section-lbl" style="margin-top:10px;">EDUCATION</span>
+            <span class="item">B.Tech in Computer Science (AKS University)</span>
           </div>
-          <!-- Right Project Content -->
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            <div class="name-title" style="margin-bottom:0">Featured Case Study</div>
-            <h3 class="card-title" style="font-size:24px;">AI Voice Calling Agent</h3>
-            <p style="font-size:14.5px; color:var(--text-dim); margin-bottom:12px; line-height:1.65;">
-              An end-to-end real-time conversational telephony agent capable of conducting fluid human-like call flows, qualified status checks, and data routes.
-            </p>
-            <div class="card-links">
-              <button type="button" class="case-study-trigger" data-project="voice-agent">View Project &rarr;</button>
-              <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </div>
-            <div class="card-tags">
-              <span class="tag">LiveKit</span><span class="tag coral">Twilio</span><span class="tag">Groq</span><span class="tag coral">Deepgram</span><span class="tag">Cartesia</span>
-            </div>
+          <div style="font-size:12px; font-weight:700; color:var(--text-dim);">
+            Noida, Uttar Pradesh, India
           </div>
-        </div>
-      </div>
-
-      <!-- AI VOICE ASSISTANT CARD -->
-      <div class="card glass-card">
-        <div class="card-bar"></div>
-        <!-- Zoom hover image box -->
-        <div class="project-image-box">
-          <div class="project-overlay">
-            <span>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </div>
-          <!-- Canvas drawing mock representation overlay if image is missing -->
-          <div class="profile-placeholder" style="height: 100%;">
-            <div class="avatar-logo" style="width: 44px; height: 44px; font-size: 18px; background: var(--indigo-2);">AI</div>
-            <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">AI Voice Assistant Preview</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">AI Voice Assistant</div>
-            <div class="card-date">MAY — JUN 2026</div>
-          </div>
-          <p>A personal AI voice assistant enabling real-time voice input & output conversations, with multiple selectable AI personalities — Jarvis, Teacher, Interviewer, Friendly Assistant.</p>
-          <div class="card-links">
-            <button type="button" class="case-study-trigger" data-project="voice-assistant">View Project &rarr;</button>
-            <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub &rarr;</a>
-            <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo &rarr;</a>
-          </div>
-          <div class="card-tags">
-            <span class="tag">React JS</span><span class="tag coral">Node.js</span><span class="tag">LiveKit</span><span class="tag coral">Firebase</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOG PLATFORM CARD -->
-      <div class="card glass-card">
-        <div class="card-bar"></div>
-        <!-- Zoom hover image box -->
-        <div class="project-image-box">
-          <div class="project-overlay">
-            <span>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="margin-left: 4px; display: inline-block; vertical-align: middle;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-          </div>
-          <div class="profile-placeholder" style="height: 100%;">
-            <div class="avatar-logo" style="width: 44px; height: 44px; font-size: 18px; background: var(--coral);">BP</div>
-            <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">Blogging App Preview</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">Blog Writing Platform</div>
-            <div class="card-date">JUL — AUG 2023</div>
-          </div>
-          <p>A personal blogging application with email popup sign-in, letting users write, publish, and delete their own blog posts and thoughts.</p>
-          <div class="card-links">
-            <button type="button" class="case-study-trigger" data-project="blog-platform">View Project &rarr;</button>
-            <span style="color:var(--text-mute); font-weight:555; font-size: 13px;">Personal project</span>
-          </div>
-          <div class="card-tags">
-            <span class="tag">React JS</span><span class="tag coral">Node.js</span><span class="tag">Firebase</span>
-          </div>
+          
+          <div class="floating-perspective-badge">PYTHON · AI</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RESUME PREVIEW SECTION -->
-  <section id="resume" class="reveal">
+  <!-- 11. CONTACT — SPLIT SCREEN -->
+  <section id="contact">
     <div class="section-head">
-      <span class="section-num">06</span>
-      <span class="section-title">Resume</span>
+      <span class="section-num">07 / CONTACT</span>
+      <h2 class="section-title">Get In Touch</h2>
     </div>
-    <div class="resume-container">
-      <div class="resume-card glass-card">
-        <!-- Left stylized mini resume preview block -->
-        <div class="resume-preview-box">
-          <div class="resume-preview-header">
-            <h4>Kashish Gupta</h4>
-            <p>Python / Full-Stack Developer</p>
-          </div>
-          <div class="resume-preview-section">
-            <h5>Core Skills</h5>
-            <p>Python • Django • FastAPI • AI Voice Agents • Twilio • LiveKit • MySQL</p>
-          </div>
-          <div class="resume-preview-section">
-            <h5>Latest Work</h5>
-            <p>Junior Developer at QalaLabs (Jul - Aug 2026) · Shipped MCP automation workflows & AI calling agents.</p>
-          </div>
-          <div class="resume-preview-section">
-            <h5>Side Highlights</h5>
-            <p>2+ Real Projects • Noida Base • Open to Work</p>
-          </div>
-        </div>
-
-        <div class="resume-actions">
-          <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View Resume (PDF)</a>
-          <a href="assets/resume.pdf" class="btn btn-primary" download="Kashish_Gupta_Resume.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download Resume
+    
+    <div class="contact-section-split">
+      <div class="contact-left">
+        <h2>Let's build something useful.</h2>
+        <p>Have an open job opportunity, contract project, or system design challenge? Reach out! I reply within a business day.</p>
+        
+        <div class="contact-info-list">
+          <a href="mailto:kg897595@gmail.com" class="contact-row">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <span>kg897595@gmail.com</span>
           </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="reveal">
-    <div class="contact-card">
-      <div>
-        <div class="contact-title">Let's build something<br><span>useful.</span></div>
-        <p>Have a project, opportunity, or idea? Let's talk.</p>
-        <div class="contact-links">
-          <a class="contact-row" href="mailto:kg897595@gmail.com">
-            <span class="label">EMAIL</span><span class="value">kg897595@gmail.com</span>
-          </a>
-          <a class="contact-row" href="tel:+919343234073">
-            <span class="label">PHONE</span><span class="value">+91 93432 34073</span>
-          </a>
-          <a class="contact-row" href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">
-            <span class="label">LINKEDIN</span><span class="value">linkedin.com/in/kashish-gupta</span>
-          </a>
-          <a class="contact-row" href="https://github.com/kashish-67" target="_blank" rel="noopener">
-            <span class="label">GITHUB</span><span class="value">github.com/kashish-67</span>
+          <a href="tel:+919343234073" class="contact-row">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81 .7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+            <span>+91 93432 34073</span>
           </a>
         </div>
       </div>
       
-      <!-- Interactive Contact Form visual block -->
-      <div class="contact-form-pane">
-        <!-- Success Overlay alert -->
-        <div class="success-overlay" id="successOverlay">
-          <div class="success-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <div class="contact-right">
+        <div class="contact-form-card glass-card" style="position:relative;">
+          <!-- Success Overlay -->
+          <div class="success-overlay" id="successOverlay">
+            <div style="font-size: 32px; color:#22C55E;">✓</div>
+            <h4 style="font-family:var(--font-display); font-weight:700;">Message Sent!</h4>
+            <p style="font-size:13.5px; color:var(--text-dim); text-align:center;">Thank you for writing. I will get back to you shortly.</p>
           </div>
-          <h3>Message Sent!</h3>
-          <p>Thank you for reaching out. Kashish will get back to you shortly.</p>
+          
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="formName">NAME</label>
+              <input type="text" id="formName" placeholder="Your name">
+              <div class="form-error-lbl" id="errName">Please enter your name.</div>
+            </div>
+            <div class="form-group">
+              <label for="formEmail">EMAIL</label>
+              <input type="email" id="formEmail" placeholder="Your email">
+              <div class="form-error-lbl" id="errEmail">Please enter a valid email address.</div>
+            </div>
+            <div class="form-group">
+              <label for="formMsg">MESSAGE</label>
+              <textarea id="formMsg" rows="4" placeholder="Your message"></textarea>
+              <div class="form-error-lbl" id="errMsg">Please enter your message.</div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+          </form>
         </div>
-        
-        <form id="contactForm" novalidate>
-          <div class="form-group">
-            <label for="formName">Name</label>
-            <input type="text" id="formName" placeholder="Your name">
-            <div class="form-error-lbl" id="errName">Please enter your name.</div>
-          </div>
-          <div class="form-group">
-            <label for="formEmail">Email</label>
-            <input type="email" id="formEmail" placeholder="Your email">
-            <div class="form-error-lbl" id="errEmail">Please enter a valid email address.</div>
-          </div>
-          <div class="form-group">
-            <label for="formMsg">Message</label>
-            <textarea id="formMsg" rows="4" placeholder="Your message"></textarea>
-            <div class="form-error-lbl" id="errMsg">Please enter your message.</div>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
-        </form>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- PROJECT CASE STUDY DISPLAY MODAL OVERLAY -->
-<div class="modal-overlay" id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitleText">
+<!-- 12. FOOTER REDESIGN -->
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-top">
+      <div class="brand">
+        <h2>Kashish Gupta</h2>
+        <p>Python · AI · Full Stack</p>
+      </div>
+      <div class="footer-links-row">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:kg897595@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/kashish-67" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© 2026 Kashish Gupta. All rights reserved.</span>
+      <span>Noida, Uttar Pradesh, India</span>
+    </div>
+  </div>
+  
+  <!-- Low opacity oversized text in background -->
+  <div class="footer-huge-text" aria-hidden="true">LET'S BUILD.</div>
+</footer>
+
+<!-- PROJECT DETAILS MODAL OVERLAY -->
+<div class="modal-overlay" id="caseStudyModal">
   <div class="modal-container">
     <div class="modal-header">
       <div class="modal-title">
-        <h3 id="modalTitleText">Project Case Study</h3>
-        <p id="modalCategoryText">Developer Case Study</p>
+        <span class="modal-category" id="modalCategory">Personal Project</span>
+        <h3 id="modalTitleText">AI Voice Assistant</h3>
       </div>
-      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <button class="close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
     </div>
-    <div class="modal-body" id="modalBody">
-      <!-- Modal contents dynamically filled by JS -->
+    <div class="modal-body" id="modalBodyText">
+      <!-- Populated via JavaScript -->
     </div>
   </div>
 </div>
 
-<footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-    <div>
-      <span style="font-family:var(--display); font-weight:700;">KG / Kashish Gupta</span>
-      <p style="font-size:11px; color:var(--text-mute); margin-top:4px;">Python • AI • Full Stack</p>
-    </div>
-    <div style="display:flex; gap:16px; font-size:11px;">
-      <a href="https://github.com/kashish-67" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:kg897595@gmail.com">Email</a>
-    </div>
-    <div style="font-size:11px; color:var(--text-mute);">
-      © 2026 KASHISH GUPTA — BUILT WITH INTENT, SHIPPED WITH GIT
-    </div>
-  </div>
-</footer>
-
-<!-- ===== CHATBOT WIDGET ===== -->
-<button class="chat-toggle" id="chatToggle" aria-label="Open chat with Kashish's AI assistant" aria-expanded="false">
+<!-- CHATBOT WIDGET -->
+<button class="chat-toggle" id="chatToggle" aria-label="Open assistant chat" aria-expanded="false">
   <span class="badge" aria-hidden="true"></span>
   <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
   <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
 
-<div class="chat-panel glass-card" id="chatPanel" role="dialog" aria-label="Chat with Kashish's AI assistant" aria-hidden="true">
+<div class="chat-panel glass-card" id="chatPanel" role="dialog" aria-label="Assistant chat" aria-hidden="true">
   <div class="chat-head">
     <div class="avatar">KG</div>
     <div class="info">
-      <div class="name">Ask Kashish's AI Assistant</div>
+      <div class="name">Kashish's Assistant</div>
       <div class="status">Usually replies instantly</div>
     </div>
   </div>
   <div class="chat-body" id="chatBody">
-    <div class="msg bot">Hi! I'm Kashish's AI assistant. Ask me about her skills, projects, experience, resume, or how to get in touch.</div>
+    <div class="msg bot">Hi! I'm Kashish's AI assistant. Ask me about her skills, projects, experience, resume, or contact details.</div>
   </div>
   <div class="chat-suggest" id="chatSuggest">
-    <button class="chip" type="button">My Skills</button>
-    <button class="chip" type="button">View Projects</button>
+    <button class="chip" type="button">Projects</button>
+    <button class="chip" type="button">Skills</button>
     <button class="chip" type="button">Experience</button>
     <button class="chip" type="button">Resume</button>
-    <button class="chip" type="button">Contact Kashish</button>
+    <button class="chip" type="button">Contact</button>
   </div>
   <form class="chat-input-row" id="chatForm">
     <input type="text" id="chatInput" placeholder="Ask a question…" autocomplete="off" aria-label="Type your question">
@@ -678,31 +762,15 @@
 
 <script>
   // Scrolled nav background indicator class handler
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      document.body.classList.add('scrolled');
-    } else {
-      document.body.classList.remove('scrolled');
-    }
-  });
-
-  // Pointer Follower glow spring physics
   (function() {
-    const glow = document.getElementById('cursorGlow');
-    if (!glow || window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let mouseX = 0, mouseY = 0;
-    let glowX = 0, glowY = 0;
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
     });
-    function updateGlow() {
-      glowX += (mouseX - glowX) * 0.08;
-      glowY += (mouseY - glowY) * 0.08;
-      glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(updateGlow);
-    }
-    updateGlow();
   })();
 
   // Scroll Progress and Smart active navbar spy
@@ -711,10 +779,9 @@
     const navLinks = document.querySelectorAll('.nav-links a');
     const sections = document.querySelectorAll('section[id], header');
     
-    const timeline = document.getElementById('experienceTimeline');
+    const timeline = document.getElementById('experience');
     const timelineProgress = document.getElementById('timelineProgress');
 
-    // Thin scroll progress indicator and timeline filler updates
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
       const st = h.scrollTop || document.body.scrollTop;
@@ -732,7 +799,6 @@
       }
     });
 
-    // IntersectionObserver highlighting active navigation menu
     const observerOptions = {
       root: null,
       rootMargin: '-30% 0px -60% 0px',
@@ -759,8 +825,6 @@
     sections.forEach(sec => observer.observe(sec));
   })();
 
-
-
   // Mobile Hamburger toggler
   (function() {
     const toggleBtn = document.getElementById('navToggle');
@@ -772,8 +836,9 @@
         toggleBtn.classList.toggle('active');
         navLinks.classList.toggle('active');
       });
-      navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
+      // Close mobile menu on anchor click
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
           toggleBtn.setAttribute('aria-expanded', 'false');
           toggleBtn.classList.remove('active');
           navLinks.classList.remove('active');
@@ -782,223 +847,151 @@
     }
   })();
 
-  // Reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  revealEls.forEach(el => io.observe(el));
-
-  // Profile image error handler
-  function handleProfileError() {
-    const img = document.getElementById('profileImage');
-    if (img) img.style.display = 'none';
-    const placeholder = document.getElementById('profilePlaceholder');
-    if (placeholder) placeholder.style.display = 'flex';
-  }
-  
-  window.addEventListener('load', () => {
-    const img = document.getElementById('profileImage');
-    if (img) {
-      if (img.naturalWidth === 0 || img.naturalHeight === 0) {
-        handleProfileError();
-      } else {
-        img.style.display = 'block';
-        const placeholder = document.getElementById('profilePlaceholder');
-        if (placeholder) placeholder.style.display = 'none';
-      }
-    }
-  });
-
-  // Experience timeline accordion details toggle
+  // AI Voice Counselor Call Simulator State Machine
   (function() {
-    const tlItems = document.querySelectorAll('.tl-item');
-    tlItems.forEach(item => {
-      const card = item.querySelector('.tl-card');
-      if (card) {
-        card.addEventListener('click', () => {
-          // Toggle active state
-          const isActive = item.classList.contains('active');
-          // Close others
-          tlItems.forEach(el => el.classList.remove('active'));
-          if (!isActive) {
-            item.classList.add('active');
-          }
-        });
-      }
-    });
-  })();
+    const dialBtn = document.getElementById('simDialBtn');
+    const hangupBtn = document.getElementById('simHangupBtn');
+    const status = document.getElementById('simStatus');
+    const timer = document.getElementById('simTimer');
+    const dialogue = document.getElementById('simDialogue');
+    const wave = document.getElementById('simWave');
+    const promptBox = document.getElementById('simPromptBox');
 
-  // Interactive Voice Call Simulator
-  (function() {
-    const dial = document.getElementById('simDialBtn');
-    const hangup = document.getElementById('simHangupBtn');
     const opt1 = document.getElementById('simOpt1');
     const opt2 = document.getElementById('simOpt2');
     const opt3 = document.getElementById('simOpt3');
-    
-    const statusText = document.getElementById('simStatusText');
-    const statusDot = document.getElementById('simStatusDot');
-    const timer = document.getElementById('simTimer');
-    const wave = document.getElementById('simWave');
-    const dialogue = document.getElementById('simDialogue');
 
-    let callTimerId = null;
-    let seconds = 0;
+    let callTimerInterval = null;
+    let callSeconds = 0;
 
-    const replies = {
-      'admissions': 'We offer several programs in AI, Software Engineering, and Full-Stack Development. Admissions are currently open! How can I help you enroll?',
-      'stack': 'Kashish is highly skilled in Python, Django, FastAPI, MySQL, and Voice tools like Twilio and LiveKit.',
-      'available': 'She is currently based in Noida, IN and open to full-time opportunities or internships. Feel free to contact her!'
+    const dialogueMap = {
+      init: "Captain Alex here. Admissions Counselor. How can I help you check your enrollment today?",
+      admissions: "Sure. We offer Software Engineering, Backend Architecture, and Conversational AI degrees. Which one matches your goals?",
+      stack: "Kashish Gupta works with Python, FastAPI, LiveKit, Twilio, React, and MySQL databases to build these voice agents.",
+      availability: "Kashish is open to developer roles and starts immediately. You can reach her email at kg897595@gmail.com."
     };
 
     function startTimer() {
-      seconds = 0;
-      timer.textContent = '00:00';
-      callTimerId = setInterval(() => {
-        seconds++;
-        const m = String(Math.floor(seconds/60)).padStart(2,'0');
-        const s = String(seconds%60).padStart(2,'0');
-        timer.textContent = `${m}:${s}`;
+      callSeconds = 0;
+      timer.textContent = "00:00";
+      callTimerInterval = setInterval(() => {
+        callSeconds++;
+        const mins = Math.floor(callSeconds / 60).toString().padStart(2, '0');
+        const secs = (callSeconds % 60).toString().padStart(2, '0');
+        timer.textContent = `${mins}:${secs}`;
       }, 1000);
     }
 
     function stopTimer() {
-      if (callTimerId) {
-        clearInterval(callTimerId);
-        callTimerId = null;
-      }
+      clearInterval(callTimerInterval);
+      timer.textContent = "00:00";
     }
 
-    dial.addEventListener('click', () => {
-      // Transition state: dialing
-      dial.style.display = 'none';
-      statusText.textContent = 'DIALING...';
-      statusDot.style.background = '#F59E0B'; // Amber
-      dialogue.textContent = 'Calling Captain Alex (AI Counselor)...';
+    if (dialBtn) {
+      dialBtn.addEventListener('click', () => {
+        status.textContent = "● DIALING...";
+        status.className = "sim-status";
+        dialBtn.textContent = "Connecting...";
+        dialBtn.disabled = true;
 
-      setTimeout(() => {
-        // Connected state
-        statusText.textContent = 'CONNECTED';
-        statusDot.style.background = '#22C55E'; // Green
-        dialogue.innerHTML = '<strong>[Captain Alex]:</strong> Hi! I\'m Captain Alex. Ask me about admissions, Kashish\'s tech stack, or her job availability.';
-        
-        // Enable waveform animation
-        wave.style.opacity = '1';
-        wave.querySelectorAll('span').forEach(span => {
-          span.style.animation = 'cbar 1.2s ease-in-out infinite alternate';
-        });
-
-        // Toggle buttons visibility
-        opt1.style.display = 'block';
-        opt2.style.display = 'block';
-        opt3.style.display = 'block';
-        hangup.style.display = 'block';
-
-        startTimer();
-      }, 1500);
-    });
-
-    function hangupCall() {
-      stopTimer();
-      statusText.textContent = 'CALL ENDED';
-      statusDot.style.background = '#EF4444'; // Red
-      dialogue.textContent = 'Call disconnected. Click "Simulate Call" to try again!';
-      
-      // Stop waveform
-      wave.style.opacity = '0.15';
-      wave.querySelectorAll('span').forEach(span => {
-        span.style.animation = 'none';
+        setTimeout(() => {
+          status.textContent = "● CONNECTED";
+          status.className = "sim-status connected";
+          wave.classList.add('active');
+          dialBtn.style.display = 'none';
+          dialBtn.disabled = false;
+          dialBtn.textContent = "Simulate Call";
+          hangupBtn.style.display = 'block';
+          promptBox.style.display = 'flex';
+          dialogue.innerHTML = dialogueMap.init;
+          startTimer();
+          
+          if (window.showToast) {
+            window.showToast('AI call connected successfully ✓', 'success');
+          }
+        }, 1500);
       });
-
-      // Reset buttons
-      opt1.style.display = 'none';
-      opt2.style.display = 'none';
-      opt3.style.display = 'none';
-      hangup.style.display = 'none';
-      dial.style.display = 'block';
     }
 
-    hangup.addEventListener('click', hangupCall);
+    if (hangupBtn) {
+      hangupBtn.addEventListener('click', () => {
+        stopTimer();
+        status.textContent = "● CALL ENDED";
+        status.className = "sim-status";
+        wave.classList.remove('active');
+        hangupBtn.style.display = 'none';
+        dialBtn.style.display = 'block';
+        promptBox.style.display = 'none';
+        dialogue.innerHTML = 'Click "Simulate Call" below to test the AI voice counseling intake flow!';
+        
+        if (window.showToast) {
+          window.showToast('Call hung up.', 'info');
+        }
+      });
+    }
 
-    opt1.addEventListener('click', () => {
-      dialogue.innerHTML = `<strong>[User]:</strong> Tell me about admissions.<br><br><strong>[Captain Alex]:</strong> ${replies['admissions']}`;
-    });
+    function triggerResponse(key) {
+      dialogue.innerHTML = `<span style="color:var(--indigo-2)">Thinking...</span>`;
+      wave.classList.add('active');
+      setTimeout(() => {
+        dialogue.innerHTML = dialogueMap[key];
+      }, 800);
+    }
 
-    opt2.addEventListener('click', () => {
-      dialogue.innerHTML = `<strong>[User]:</strong> What is her tech stack?<br><br><strong>[Captain Alex]:</strong> ${replies['stack']}`;
-    });
-
-    opt3.addEventListener('click', () => {
-      dialogue.innerHTML = `<strong>[User]:</strong> Ask about availability.<br><br><strong>[Captain Alex]:</strong> ${replies['available']}`;
-    });
+    if (opt1) opt1.addEventListener('click', () => triggerResponse('admissions'));
+    if (opt2) opt2.addEventListener('click', () => triggerResponse('stack'));
+    if (opt3) opt3.addEventListener('click', () => triggerResponse('availability'));
   })();
 
-  // Interactive Case Study details handler
+  // Project Detail Modals logic
   (function() {
     const modal = document.getElementById('caseStudyModal');
-    const closeBtn = document.getElementById('modalCloseBtn');
     const modalTitle = document.getElementById('modalTitleText');
-    const modalCat = document.getElementById('modalCategoryText');
-    const modalBody = document.getElementById('modalBody');
+    const modalCat = document.getElementById('modalCategory');
+    const modalBody = document.getElementById('modalBodyText');
+    const closeBtn = document.getElementById('modalCloseBtn');
 
     const projectData = {
       'voice-agent': {
         title: 'AI Voice Calling Agent',
-        category: 'Featured Project · QalaLabs',
+        category: 'Production Case Study',
         content: `
           <div class="modal-section">
             <h4>Overview</h4>
-            <p>An interactive conversational AI voice call counseling flow designed to qualifications check and register student intake and counseling workflows with ultra-low latency.</p>
+            <p>An autonomous speech calling counselor designed to conduct admissions qualifications, lead captures, and schedule integrations over PSTN telephone networks.</p>
           </div>
           <div class="modal-section">
-            <h4>The Problem</h4>
-            <p>Traditional qualifying lines require waiting on queues or navigating dial prompts, resulting in major dropoffs and high administration costs.</p>
-          </div>
-          <div class="modal-section">
-            <h4>The Solution</h4>
-            <p>Built a responsive voice agent that listens, processes context, and speaks using LiveKit for audio stream management and Twilio for telephony routing. Groq handles semantic context extraction.</p>
-          </div>
-          <div class="modal-section">
-            <h4>Core Features</h4>
+            <h4>Core Systems Coded</h4>
             <ul>
-              <li><strong>Telephony Orchestration:</strong> Full incoming/outgoing call processing using Twilio Webhook endpoints.</li>
-              <li><strong>Dynamic Latency Control:</strong> Under 600ms verbal response latency using Cartesia + Deepgram speech pipelines.</li>
-              <li><strong>Structured Context Extraction:</strong> Automatically extracts user profile answers and logs results to a relational database.</li>
+              <li><strong>Real-time Voice Pipeline:</strong> Hooked Twilio media streams to LiveKit agent pipelines, achieving &lt;1.5s latency responses.</li>
+              <li><strong>Speech Processing:</strong> Integrated Deepgram for voice-to-text transcription and Cartesia for voice text synthesis.</li>
+              <li><strong>LLM Dispatch:</strong> Configured Groq-hosted LLaMA 3 prompting guidelines for admissions intake rules.</li>
             </ul>
           </div>
           <div class="modal-section">
-            <h4>Tech Stack Used</h4>
-            <p>Python · LiveKit · Twilio · Groq · Deepgram · Cartesia · MySQL</p>
-          </div>
-          <div class="modal-footer-actions">
-            <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener" class="btn btn-primary">View GitHub Repository</a>
+            <h4>Outcome & Impact</h4>
+            <p>Demonstrated scalable call intake capabilities. Cut call abandonment rates by answering prospects instantly, updating Google sheets with prospect records autonomously.</p>
           </div>
         `
       },
       'voice-assistant': {
         title: 'AI Voice Assistant',
-        category: 'Personal Project',
+        category: 'Personal Case Study',
         content: `
           <div class="modal-section">
             <h4>Overview</h4>
-            <p>A web-based personal assistant supporting real-time voice input & output, selectable personalities, and custom instructions.</p>
+            <p>A WebRTC speech app enabling users to conduct multi-personality real-time discussions directly inside the browser window.</p>
           </div>
           <div class="modal-section">
-            <h4>Core Features</h4>
+            <h4>Key Features</h4>
             <ul>
-              <li><strong>Multiple Personalities:</strong> Switch between Jarvis, Interviewer, and Friendly assistants.</li>
-              <li><strong>LiveKit Cloud integration:</strong> Highly optimized audio channels for zero-jitter conversation flows.</li>
-              <li><strong>No-Latency speech processing:</strong> Direct voice translation pipelines.</li>
+              <li><strong>Personality Selectors:</strong> Dynamic prompting templates to toggle between Jarvis, Coding Teacher, and Interviewer characters.</li>
+              <li><strong>Secure Auth:</strong> Firebase authentication handles secure account logins and preferences profiles.</li>
             </ul>
           </div>
           <div class="modal-section">
             <h4>Tech Stack Used</h4>
-            <p>React JS · Node.js · LiveKit Cloud · Firebase</p>
-          </div>
-          <div class="modal-footer-actions">
-            <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener" class="btn btn-primary">View GitHub Repository</a>
-            <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener" class="btn btn-secondary">Open Live Demo</a>
+            <p>React JS · Node.js · LiveKit WebRTC · Firebase Auth</p>
           </div>
         `
       },
@@ -1008,19 +1001,14 @@
         content: `
           <div class="modal-section">
             <h4>Overview</h4>
-            <p>A React blogging platform enabling users to publish articles, configure layouts, and register updates using Google authentication.</p>
+            <p>A blogging dashboard that lets writers create profiles, compose articles, and register live updates using Google Auth keys.</p>
           </div>
           <div class="modal-section">
-            <h4>Core Features</h4>
+            <h4>Functionalities</h4>
             <ul>
-              <li><strong>Secure Login:</strong> Google sign-in and account profiles configured using Firebase Auth.</li>
-              <li><strong>Rich Text Publishing:</strong> Content editor interface that supports custom paragraph structures and images.</li>
-              <li><strong>Live Updates:</strong> Instantly publishes to a real-time Firestore database.</li>
+              <li><strong>Google Auth:</strong> Login access configured using Firebase Authentication models.</li>
+              <li><strong>Firestore Database:</strong> Stores, fetches, and deletes articles instantly from the Firestore real-time database.</li>
             </ul>
-          </div>
-          <div class="modal-section">
-            <h4>Tech Stack Used</h4>
-            <p>React JS · Node.js · Firebase (Firestore &amp; Auth)</p>
           </div>
         `
       }
@@ -1028,14 +1016,14 @@
 
     document.querySelectorAll('.case-study-trigger, .project-overlay').forEach(trigger => {
       trigger.addEventListener('click', (e) => {
-        let card = e.target.closest('.card, .featured-project-card');
+        let card = e.target.closest('.project-bento-card, .featured-project-box');
         if (!card) return;
         
         let id = '';
-        if (card.classList.contains('featured-project-card')) {
+        if (card.classList.contains('featured-project-box')) {
           id = 'voice-agent';
         } else {
-          const titleText = card.querySelector('.card-title').textContent;
+          const titleText = card.querySelector('.title').textContent;
           if (titleText.includes('Voice Assistant')) {
             id = 'voice-assistant';
           } else if (titleText.includes('Blog')) {
@@ -1089,7 +1077,6 @@
       e.preventDefault();
       let valid = true;
 
-      // Validate Name
       if (!name.value.trim()) {
         errName.classList.add('visible');
         valid = false;
@@ -1097,7 +1084,6 @@
         errName.classList.remove('visible');
       }
 
-      // Validate Email
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!email.value.trim() || !emailRegex.test(email.value)) {
         errEmail.classList.add('visible');
@@ -1106,7 +1092,6 @@
         errEmail.classList.remove('visible');
       }
 
-      // Validate Message
       if (!msg.value.trim()) {
         errMsg.classList.add('visible');
         valid = false;
@@ -1144,329 +1129,6 @@
     name.addEventListener('input', () => errName.classList.remove('visible'));
     email.addEventListener('input', () => errEmail.classList.remove('visible'));
     msg.addEventListener('input', () => errMsg.classList.remove('visible'));
-  })();
-
-  // ===== INTERACTIVE 3D CANVAS VISUAL =====
-  (function() {
-    const canvas = document.getElementById('heroCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let animationId;
-    let width = canvas.width = canvas.offsetWidth;
-    let height = canvas.height = canvas.offsetHeight;
-
-    const particles = [];
-    const particleCount = 45;
-    const connectionDistance = 110;
-    let mouse = { x: null, y: null, active: false };
-
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-    });
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.z = Math.random() * 200 + 50; 
-        this.vx = (Math.random() - 0.5) * 0.35;
-        this.vy = (Math.random() - 0.5) * 0.35;
-        this.radius = Math.random() * 1.5 + 1.2;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0) this.x = width;
-        if (this.x > width) this.x = 0;
-        if (this.y < 0) this.y = height;
-        if (this.y > height) this.y = 0;
-
-        if (mouse.active && mouse.x !== null) {
-          const dx = mouse.x - this.x;
-          const dy = mouse.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 130) {
-            const force = (130 - dist) / 130;
-            this.x -= dx * force * 0.02;
-            this.y -= dy * force * 0.02;
-          }
-        }
-      }
-
-      draw() {
-        const scale = 150 / this.z;
-        const x3d = (this.x - width / 2) * scale + width / 2;
-        const y3d = (this.y - height / 2) * scale + height / 2;
-        const r3d = this.radius * scale;
-
-        ctx.beginPath();
-        ctx.arc(x3d, y3d, r3d, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${Math.min(1, scale * 0.38)})`;
-        ctx.fill();
-      }
-    }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return; 
-    }
-
-    const isMobile = window.innerWidth < 768;
-    const activeCount = isMobile ? 18 : particleCount;
-
-    for (let i = 0; i < activeCount; i++) {
-      particles.push(new Particle());
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
-    });
-
-    window.addEventListener('mouseleave', () => {
-      mouse.active = false;
-    });
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-      }
-
-      ctx.lineWidth = 0.55;
-      for (let i = 0; i < particles.length; i++) {
-        const p1 = particles[i];
-        const s1 = 150 / p1.z;
-        const x1 = (p1.x - width / 2) * s1 + width / 2;
-        const y1 = (p1.y - height / 2) * s1 + height / 2;
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const s2 = 150 / p2.z;
-          const x2 = (p2.x - width / 2) * s2 + width / 2;
-          const y2 = (p2.y - height / 2) * s2 + height / 2;
-
-          const dx = x1 - x2;
-          const dy = y1 - y2;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < connectionDistance) {
-            const alpha = (1 - dist / connectionDistance) * 0.16;
-            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`; 
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-            ctx.stroke();
-          }
-        }
-      }
-      animationId = requestAnimationFrame(animate);
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animate();
-        } else {
-          cancelAnimationFrame(animationId);
-        }
-      });
-    }, { threshold: 0.05 });
-
-    observer.observe(canvas);
-  })();
-
-  // ===== 3D CARD TILT EFFECT =====
-  (function() {
-    const cards = document.querySelectorAll('.card, .profile-card-container, .resume-card');
-    if (window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return; 
-    }
-    
-    cards.forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const xc = rect.width / 2;
-        const yc = rect.height / 2;
-        const angleX = ((yc - y) / yc) * 3; 
-        const angleY = ((x - xc) / xc) * 3;
-        
-        card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.015, 1.015, 1.015)`;
-      });
-      
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-      });
-    });
-  })();
-
-  // ===== CHATBOT LOGIC =====
-  (function(){
-    const toggle = document.getElementById('chatToggle');
-    const panel = document.getElementById('chatPanel');
-    const body = document.getElementById('chatBody');
-    const form = document.getElementById('chatForm');
-    const input = document.getElementById('chatInput');
-    const suggestWrap = document.getElementById('chatSuggest');
-    let opened = false;
-
-    const KB = [
-      {
-        keys: ['kashish','who is','about','biography','intro'],
-        reply: `<strong>Kashish Gupta</strong> is a Python & Full-Stack Developer specializing in AI voice agents and backend integrations. She holds a B.Tech in Computer Science and Engineering from AKS University with a CGPA of 7.46, and is based in Noida, Uttar Pradesh, India.`
-      },
-      {
-        keys: ['qalalabs','qala','recent job','recent work','current job','current role','latest experience'],
-        reply: `At <strong>QalaLabs</strong> (Jul–Aug 2026), Kashish worked as a Junior Developer. She built MCP servers connecting Tally, Gmail, WhatsApp & Shiprocket, developed an AI voice calling agent using Twilio, LiveKit, Deepgram & Cartesia, and shipped UI/UX updates to two live sites — StreetPlayR.com and AirborneAviation.in.`
-      },
-      {
-        keys: ['experience','work history','job','intern','career','background'],
-        reply: `Kashish has two roles on her resume: <strong>Junior Developer at QalaLabs</strong> (Jul–Aug 2026) building AI voice agents & MCP servers, and <strong>Python Full Stack Intern at S O Infotech</strong> (Jan–May 2025) building Django web apps. Want details on either one?`
-      },
-      {
-        keys: ['skill','tech stack','technolog','stack','tools','language'],
-        reply: `Her core stack includes <strong>Python, Django, JavaScript, React JS, and Node.js</strong>. She has advanced skills in AI/voice tools like <strong>MCP Servers, Twilio, LiveKit, Deepgram, and Cartesia</strong>, along with MySQL, MongoDB, Git & GitHub.`
-      },
-      {
-        keys: ['calling agent','ai calling','twilio','livekit','voice assistant'],
-        reply: `Kashish built an **AI Calling Agent** at QalaLabs powered by Twilio, LiveKit, Deepgram, and Cartesia. She also built a personal **AI Voice Assistant** enabling real-time conversations with Jarvis, Teacher, Interviewer, and Friendly personalities. <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub</a> · <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a>.`
-      },
-      {
-        keys: ['project','portfolio project','built','blog','platform'],
-        reply: `Her notable projects include:<br>1. **AI Voice Assistant**: Voice chat app with selectable personalities. <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a><br>2. **Blog Writing Platform**: A React & Firebase application for personal blogging.`
-      },
-      {
-        keys: ['contact','email','phone','reach','hire','linkedin','github','number'],
-        reply: `You can reach Kashish at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a> or <a href="tel:+919343234073">+91 93432 34073</a>. She's also on <a href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/kashish-67" target="_blank" rel="noopener">GitHub</a>.`
-      },
-      {
-        keys: ['education','college','degree','university','cgpa','study'],
-        reply: `Kashish holds a <strong>B.Tech in Computer Science & Engineering</strong> from AKS University (Aug 2021 – May 2025) with a CGPA of <strong>7.46</strong>.`
-      },
-      {
-        keys: ['available','open to work','hiring','looking for','role','job opportunity'],
-        reply: `Yes — Kashish is currently <strong>open to Software / Python Developer roles</strong>. Feel free to reach out via email or LinkedIn, she usually replies within a day.`
-      },
-      {
-        keys: ['location','based','city','where'],
-        reply: `She's based in <strong>Noida, Uttar Pradesh, India</strong>.`
-      },
-      {
-        keys: ['resume','cv','download','pdf'],
-        reply: `You can download her resume directly from the Resume section, or click <a href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf">here</a> to download it immediately.`
-      },
-      {
-        keys: ['hi','hello','hey','yo'],
-        reply: `Hey there! 👋 Ask me anything about Kashish's experience, skills, projects, or how to get in touch.`
-      },
-      {
-        keys: ['thank','thanks','thank you'],
-        reply: `You're welcome! Feel free to reach out to Kashish directly if you'd like to talk further. 🙌`
-      }
-    ];
-
-    const FALLBACK = `I'm just a small demo assistant, so I might not have that answer! Try asking about Kashish's <strong>experience</strong>, <strong>skills</strong>, <strong>projects</strong>, or <strong>contact info</strong> — or reach her directly at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a>.`;
-
-    function findReply(text){
-      const t = text.toLowerCase();
-      for (const entry of KB){
-        if (entry.keys.some(k => t.includes(k))) return entry.reply;
-      }
-      return FALLBACK;
-    }
-
-    function addMsg(text, who){
-      const div = document.createElement('div');
-      div.className = 'msg ' + who;
-      div.innerHTML = text;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
-    }
-
-    function showTyping(){
-      const t = document.createElement('div');
-      t.className = 'typing';
-      t.id = 'typingIndicator';
-      t.innerHTML = '<span></span><span></span><span></span>';
-      body.appendChild(t);
-      body.scrollTop = body.scrollHeight;
-    }
-    function hideTyping(){
-      const t = document.getElementById('typingIndicator');
-      if (t) t.remove();
-    }
-
-    window.chatbotService = {
-      sendMessage: function(text, callback) {
-        const delay = 500 + Math.random() * 500;
-        setTimeout(() => {
-          const reply = findReply(text);
-          callback(reply);
-        }, delay);
-      }
-    };
-
-    function respondTo(text){
-      addMsg(text.replace(/</g,'&lt;'), 'user');
-      showTyping();
-      window.chatbotService.sendMessage(text, (reply) => {
-        hideTyping();
-        addMsg(reply, 'bot');
-      });
-    }
-
-    toggle.addEventListener('click', () => {
-      opened = !opened;
-      toggle.classList.toggle('open', opened);
-      panel.classList.toggle('open', opened);
-      toggle.setAttribute('aria-expanded', String(opened));
-      panel.setAttribute('aria-hidden', String(!opened));
-      if (opened) input.focus();
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = input.value.trim();
-      if (!val) return;
-      respondTo(val);
-      input.value = '';
-    });
-
-    suggestWrap.addEventListener('click', (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      
-      const label = chip.textContent;
-      if (label === 'My Skills') {
-        respondTo('What are her technical skills?');
-      } else if (label === 'View Projects') {
-        respondTo('What projects has she worked on?');
-      } else if (label === 'Experience') {
-        respondTo('What experience does she have?');
-      } else if (label === 'Resume') {
-        respondTo('Can I download her resume?');
-      } else if (label === 'Contact Kashish') {
-        respondTo('How can I contact her?');
-      } else {
-        respondTo(label);
-      }
-    });
   })();
 
   // ===== TOAST NOTIFICATION SYSTEM & clipboard email copy =====
@@ -1544,7 +1206,6 @@
 
   // ===== MAGNETIC INTERACTIONS & CLICK RIPPLES =====
   (function() {
-    // Click ripple effect for all buttons
     const buttons = document.querySelectorAll('.btn, .nav-cta, .cta-connect, .simulator-btn');
     buttons.forEach(btn => {
       btn.addEventListener('click', function(e) {
@@ -1566,7 +1227,6 @@
 
     if (window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // Magnetic interaction only for important desktop CTA buttons
     const magneticElements = document.querySelectorAll('.btn-primary[href="#projects"], a[download], .nav-cta');
     magneticElements.forEach(el => {
       el.addEventListener('mousemove', (e) => {
@@ -1592,17 +1252,20 @@
       cursor.style.top = e.clientY + 'px';
     });
 
-    const hoverables = document.querySelectorAll('a, button, .card, .profile-card-container, .chip, .tl-card');
+    const hoverables = document.querySelectorAll('a, button, .card, .profile-card-container, .chip, .tl-card, .bento-card, .project-bento-card, .tech-wall-card, .timeline-card-pane');
     hoverables.forEach(el => {
       el.addEventListener('mouseenter', () => {
         cursor.classList.add('hovered');
-        if (el.closest('.card') || el.closest('.featured-project-card')) {
+        if (el.closest('.project-bento-card') || el.closest('.featured-project-box')) {
           cursor.classList.add('hovered-project');
+        } else if (el.tagName === 'A' || el.classList.contains('nav-cta') || el.classList.contains('btn')) {
+          cursor.classList.add('hovered-link');
         }
       });
       el.addEventListener('mouseleave', () => {
         cursor.classList.remove('hovered');
         cursor.classList.remove('hovered-project');
+        cursor.classList.remove('hovered-link');
       });
     });
   })();
@@ -1627,48 +1290,17 @@
     });
   })();
 
-  // ===== CONTACT FORM VALIDATOR TOAST TRIGGERS =====
-  (function() {
-    const form = document.getElementById('contactForm');
-    if (!form) return;
-    
-    form.addEventListener('submit', (e) => {
-      const name = document.getElementById('formName').value.trim();
-      const email = document.getElementById('formEmail').value.trim();
-      const msg = document.getElementById('formMsg').value.trim();
-      
-      if (!name || !email || !msg) {
-        if (window.showToast) {
-          window.showToast('Please fill in all the required fields.', 'error');
-        }
-      } else {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-          if (window.showToast) {
-            window.showToast('Please enter a valid email address.', 'error');
-          }
-        }
-      }
-    });
-  })();
-
   // ===== HERO SECTION MOUSE PARALLAX =====
   (function() {
     const hero = document.querySelector('.hero');
-    const visualArea = document.querySelector('.hero-visual-area');
-    if (!hero || !visualArea || window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!hero || window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     
     const layers = [
-      { el: document.querySelector('.profile-card-container'), speed: 8 },
-      { el: document.querySelector('.workspace-monitor-visual'), speed: 4 },
-      { el: document.querySelector('.badge-python'), speed: 14 },
-      { el: document.querySelector('.badge-fastapi'), speed: -12 },
-      { el: document.querySelector('.badge-agent'), speed: 10 },
-      { el: document.querySelector('.badge-livekit'), speed: -16 },
-      { el: document.querySelector('.badge-twilio'), speed: 12 },
-      { el: document.querySelector('.badge-groq'), speed: -10 },
-      { el: document.querySelector('.badge-mysql'), speed: 15 },
-      { el: document.querySelector('.badge-github'), speed: -8 }
+      { el: document.querySelector('.profile-composition'), speed: 6 },
+      { el: document.querySelector('.fc-available'), speed: 14 },
+      { el: document.querySelector('.fc-backend'), speed: -10 },
+      { el: document.querySelector('.fc-ai-agent'), speed: 18 },
+      { el: document.querySelector('.fc-github'), speed: -14 }
     ];
     
     hero.addEventListener('mousemove', (e) => {
@@ -1694,17 +1326,40 @@
     });
   })();
 
+  // ===== 3D CARD TILT EFFECT =====
+  (function() {
+    const cards = document.querySelectorAll('.bento-card, .project-bento-card, .timeline-card-pane, .resume-tilted-preview');
+    if (window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    
+    cards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xc = rect.width / 2;
+        const yc = rect.height / 2;
+        const angleX = ((yc - y) / yc) * 3; 
+        const angleY = ((x - xc) / xc) * 3;
+        
+        card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.015, 1.015, 1.015)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      });
+    });
+  })();
+
   // ===== EXPERIENCE TIMELINE OBSERVERS & ACTIVE CENTER HIGHLIGHT =====
   (function() {
-    const cards = document.querySelectorAll('.tl-card');
+    const cards = document.querySelectorAll('.timeline-card-pane');
     
-    // 1. Sequential scroll reveal observer
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
-          // Delay stagger reveal slightly
           setTimeout(() => {
-            entry.target.classList.add('revealed');
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
           }, idx * 80);
           revealObserver.unobserve(entry.target);
         }
@@ -1715,9 +1370,13 @@
       threshold: 0.05
     });
 
-    cards.forEach(card => revealObserver.observe(card));
+    cards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s';
+      revealObserver.observe(card);
+    });
 
-    // 2. Active center item highlighter on scroll
     window.addEventListener('scroll', () => {
       const viewH = window.innerHeight;
       const middle = viewH / 2;
@@ -1736,7 +1395,7 @@
       });
 
       cards.forEach((card, idx) => {
-        const dot = card.closest('.tl-item').querySelector('.tl-dot');
+        const dot = card.closest('.timeline-row').querySelector('.tl-dot');
         if (idx === activeIndex) {
           card.classList.add('active-item');
           if (dot) dot.classList.add('active');
@@ -1745,6 +1404,148 @@
           if (dot) dot.classList.remove('active');
         }
       });
+    });
+  })();
+
+  // ===== CHATBOT LOGIC =====
+  (function(){
+    const toggle = document.getElementById('chatToggle');
+    const panel = document.getElementById('chatPanel');
+    const body = document.getElementById('chatBody');
+    const form = document.getElementById('chatForm');
+    const input = document.getElementById('chatInput');
+    const suggestWrap = document.getElementById('chatSuggest');
+    let opened = false;
+
+    const KB = [
+      {
+        keys: ['kashish','who is','about','biography','intro'],
+        reply: `<strong>Kashish Gupta</strong> is a Python & Full-Stack Developer specializing in AI voice agents and backend integrations. She holds a B.Tech in Computer Science and Engineering from AKS University with a CGPA of 7.46, and is based in Noida, Uttar Pradesh, India.`
+      },
+      {
+        keys: ['qalalabs','qala','recent job','recent work','current job','current role','latest experience'],
+        reply: `At <strong>QalaLabs</strong> (Jul–Aug 2026), Kashish worked as a Junior Developer. She built MCP servers connecting Tally, Gmail, WhatsApp & Shiprocket, developed an AI voice calling agent using Twilio, LiveKit, Deepgram & Cartesia, and shipped UI/UX updates to two live sites — StreetPlayR.com and AirborneAviation.in.`
+      },
+      {
+        keys: ['experience','work history','job','intern','career','background'],
+        reply: `Kashish has two roles on her resume: <strong>Junior Developer at QalaLabs</strong> (Jul–Aug 2026) building AI voice agents & MCP servers, and <strong>Python Full Stack Intern at S O Infotech</strong> (Jan–May 2025) building Django web apps. Want details on either one?`
+      },
+      {
+        keys: ['skill','tech stack','technolog','stack','tools','language'],
+        reply: `Her core stack includes <strong>Python, Django, JavaScript, React JS, and Node.js</strong>. She has advanced skills in AI/voice tools like <strong>MCP Servers, Twilio, LiveKit, Deepgram, and Cartesia</strong>, along with MySQL, MongoDB, Git & GitHub.`
+      },
+      {
+        keys: ['calling agent','ai calling','twilio','livekit','voice assistant'],
+        reply: `Kashish built an **AI Calling Agent** at QalaLabs powered by Twilio, LiveKit, Deepgram, and Cartesia. She also built a personal **AI Voice Assistant** enabling real-time conversations with Jarvis, Teacher, Interviewer, and Friendly personalities. <a href="https://github.com/kashish-67/AI-voice-agent" target="_blank" rel="noopener">GitHub</a> · <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a>.`
+      },
+      {
+        keys: ['project','portfolio project','built','blog','platform'],
+        reply: `Her notable projects include:<br>1. **AI Voice Assistant**: Voice chat app with selectable personalities. <a href="https://ai-voice-agent-one.vercel.app/" target="_blank" rel="noopener">Live Demo</a><br>2. **Blog Writing Platform**: A React & Firebase application for personal blogging.`
+      },
+      {
+        keys: ['contact','email','phone','reach','hire','linkedin','github','number'],
+        reply: `You can reach Kashish at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a> or <a href="tel:+919343234073">+91 93432 34073</a>. She's also on <a href="https://www.linkedin.com/in/kashish-gupta-a18745257" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/kashish-67" target="_blank" rel="noopener">GitHub</a>.`
+      },
+      {
+        keys: ['education','college','degree','university','cgpa','study'],
+        reply: `Kashish holds a <strong>B.Tech in Computer Science & Engineering</strong> from AKS University (Aug 2021 – May 2025) with a CGPA of <strong>7.46</strong>.`
+      },
+      {
+        keys: ['available','open to work','hiring','looking for','role','job opportunity'],
+        reply: `Yes — Kashish is currently <strong>open to Software / Python Developer roles</strong>. Feel free to reach out via email or LinkedIn, she usually replies within a day.`
+      },
+      {
+        keys: ['location','based','city','where'],
+        reply: `She's based in <strong>Noida, Uttar Pradesh, India</strong>.`
+      },
+      {
+        keys: ['resume','cv','download','pdf'],
+        reply: `You can download her resume directly from the Resume section, or click <a href="assets/resume.pdf" download="Kashish_Gupta_Resume.pdf">here</a> to download it immediately.`
+      },
+      {
+        keys: ['hi','hello','hey','yo'],
+        reply: `Hey there! 👋 Ask me anything about Kashish's experience, skills, projects, or how to get in touch.`
+      },
+      {
+        keys: ['thank','thanks','thank you'],
+        reply: `You're welcome! Feel free to reach out to Kashish directly if you'd like to talk further. 🙌`
+      }
+    ];
+
+    function findReply(text){
+      const t = text.toLowerCase();
+      for (const entry of KB){
+        if (entry.keys.some(k => t.includes(k))) return entry.reply;
+      }
+      return `I'm just a small demo assistant, so I might not have that answer! Try asking about Kashish's <strong>experience</strong>, <strong>skills</strong>, <strong>projects</strong>, or <strong>contact info</strong> — or reach her directly at <a href="mailto:kg897595@gmail.com">kg897595@gmail.com</a>.`;
+    }
+
+    function addMsg(text, who){
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.innerHTML = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function showTyping(){
+      const t = document.createElement('div');
+      t.className = 'typing';
+      t.id = 'typingIndicator';
+      t.innerHTML = '<span></span><span></span><span></span>';
+      body.appendChild(t);
+      body.scrollTop = body.scrollHeight;
+    }
+    function hideTyping(){
+      const t = document.getElementById('typingIndicator');
+      if (t) t.remove();
+    }
+
+    function respondTo(text){
+      addMsg(text.replace(/</g,'&lt;'), 'user');
+      showTyping();
+      setTimeout(() => {
+        hideTyping();
+        const reply = findReply(text);
+        addMsg(reply, 'bot');
+      }, 500 + Math.random() * 500);
+    }
+
+    toggle.addEventListener('click', () => {
+      opened = !opened;
+      toggle.classList.toggle('open', opened);
+      panel.classList.toggle('open', opened);
+      toggle.setAttribute('aria-expanded', String(opened));
+      panel.setAttribute('aria-hidden', String(!opened));
+      if (opened) input.focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+      respondTo(val);
+      input.value = '';
+    });
+
+    suggestWrap.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      
+      const label = chip.textContent.trim();
+      if (label === 'Skills') {
+        respondTo('What are her technical skills?');
+      } else if (label === 'Projects') {
+        respondTo('What projects has she worked on?');
+      } else if (label === 'Experience') {
+        respondTo('What experience does she have?');
+      } else if (label === 'Resume') {
+        respondTo('Can I download her resume?');
+      } else if (label === 'Contact') {
+        respondTo('How can I contact her?');
+      } else {
+        respondTo(label);
+      }
     });
   })();
 </script>
