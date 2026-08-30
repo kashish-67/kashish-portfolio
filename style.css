@@ -2377,11 +2377,58 @@ footer {
   align-items: center;
   justify-content: center;
   transition: var(--transition);
+  animation: pulseButton 3s ease-in-out infinite;
 }
 
 .chat-toggle:hover {
   transform: scale(1.08) translateY(-2px);
   box-shadow: 0 12px 35px rgba(59, 130, 246, 0.35);
+}
+
+/* Tooltip for chat toggle */
+.chat-toggle::before {
+  content: "Ask my AI assistant";
+  position: absolute;
+  right: 76px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border-hover);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chat-toggle:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+.chat-toggle.open::before {
+  display: none !important;
+}
+.chat-toggle.open {
+  animation: none !important;
+}
+
+@keyframes pulseButton {
+  0%, 100% {
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.25);
+  }
+  50% {
+    box-shadow: 0 8px 35px rgba(59, 130, 246, 0.45), 0 0 0 4px rgba(59, 130, 246, 0.15);
+  }
+}
+
+@media (max-width: 768px) {
+  .chat-toggle::before {
+    display: none !important;
+  }
 }
 
 .chat-toggle:focus-visible {
@@ -2615,16 +2662,30 @@ footer {
   border: 1px solid var(--border);
   color: var(--text-dim);
   cursor: pointer;
-  transition: var(--transition);
   font-weight: 500;
   box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, background-color 0.2s;
 }
+
+.chat-panel.open .chip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.chat-panel.open .chip:nth-child(1) { transition-delay: 0.1s; }
+.chat-panel.open .chip:nth-child(2) { transition-delay: 0.15s; }
+.chat-panel.open .chip:nth-child(3) { transition-delay: 0.2s; }
+.chat-panel.open .chip:nth-child(4) { transition-delay: 0.25s; }
+.chat-panel.open .chip:nth-child(5) { transition-delay: 0.3s; }
 
 .chip:hover, .chip:focus-visible {
   border-color: var(--indigo);
   color: var(--indigo);
-  background: var(--indigo-soft);
-  transform: translateY(-1px);
+  background: var(--indigo-soft) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: var(--shadow-md);
 }
 
 .chat-input-row {

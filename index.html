@@ -1079,6 +1079,7 @@
     const email = document.getElementById('formEmail');
     const msg = document.getElementById('formMsg');
     const success = document.getElementById('successOverlay');
+    const btn = form.querySelector('button[type="submit"]');
 
     const errName = document.getElementById('errName');
     const errEmail = document.getElementById('errEmail');
@@ -1113,14 +1114,31 @@
         errMsg.classList.remove('visible');
       }
 
-      if (valid) {
+      if (!valid) {
+        if (window.showToast) {
+          window.showToast('Please fill in the required details.', 'error');
+        }
+        return;
+      }
+
+      btn.disabled = true;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Sending...';
+
+      setTimeout(() => {
+        btn.innerHTML = '✓ Message Sent';
+        if (window.showToast) {
+          window.showToast('Message sent successfully ✓', 'success');
+        }
         success.classList.add('visible');
         form.reset();
         
         setTimeout(() => {
           success.classList.remove('visible');
-        }, 4000);
-      }
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }, 3000);
+      }, 1200);
     });
 
     name.addEventListener('input', () => errName.classList.remove('visible'));
