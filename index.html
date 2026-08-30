@@ -10,6 +10,7 @@
 </head>
 <body>
 
+<div class="custom-cursor" id="customCursor"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 <div class="grain"></div>
 <div class="blob blob-1"></div>
@@ -1437,6 +1438,168 @@
         respondTo('How can I contact her?');
       } else {
         respondTo(label);
+      }
+    });
+  })();
+
+  // ===== TOAST NOTIFICATION SYSTEM & clipboard email copy =====
+  (function() {
+    const container = document.createElement('div');
+    container.className = 'toast-container';
+    container.id = 'toastContainer';
+    document.body.appendChild(container);
+
+    window.showToast = function(message, type="info") {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      if (type === 'success') {
+        toast.style.borderLeftColor = '#10B981';
+        toast.innerHTML = `<span style="color:#10B981;">✓</span> ${message}`;
+      } else if (type === 'error') {
+        toast.style.borderLeftColor = '#EF4444';
+        toast.innerHTML = `<span style="color:#EF4444;">✗</span> ${message}`;
+      } else {
+        toast.innerHTML = `<span>i</span> ${message}`;
+      }
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 50);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    };
+
+    // Copy email handler
+    document.querySelectorAll('.contact-row[href^="mailto:"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const emailVal = 'kg897595@gmail.com';
+        navigator.clipboard.writeText(emailVal).then(() => {
+          window.showToast('Email copied to clipboard ✓', 'success');
+        }).catch(() => {
+          const textarea = document.createElement('textarea');
+          textarea.value = emailVal;
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            window.showToast('Email copied to clipboard ✓', 'success');
+          } catch (err) {
+            window.showToast('Could not copy email.', 'error');
+          }
+          document.body.removeChild(textarea);
+        });
+      });
+    });
+  })();
+
+  // ===== BACK TO TOP FLOATING ACTION =====
+  (function() {
+    const btn = document.createElement('button');
+    btn.className = 'back-to-top';
+    btn.id = 'backToTop';
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.innerHTML = '&uarr;';
+    document.body.appendChild(btn);
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        btn.classList.add('show');
+      } else {
+        btn.classList.remove('show');
+      }
+    });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+
+  // ===== MAGNETIC INTERACTIONS =====
+  (function() {
+    if (window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const magneticElements = document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta, .cta-connect, .social-icon-btn');
+    magneticElements.forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate3d(${x * 0.22}px, ${y * 0.22}px, 0) scale(1.02)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = `translate3d(0, 0, 0) scale(1)`;
+      });
+    });
+  })();
+
+  // ===== CUSTOM CURSOR COMPONENT =====
+  (function() {
+    const cursor = document.getElementById('customCursor');
+    if (!cursor || window.innerWidth < 860 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cursor.style.display = 'block';
+
+    window.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    const hoverables = document.querySelectorAll('a, button, .card, .profile-card-container, .chip, .tl-card');
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('hovered');
+        if (el.closest('.card') || el.closest('.featured-project-card')) {
+          cursor.classList.add('hovered-project');
+        }
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hovered');
+        cursor.classList.remove('hovered-project');
+      });
+    });
+  })();
+
+  // ===== DOWNLOAD RESUME BUTTON ACTIONS =====
+  (function() {
+    const downloadBtns = document.querySelectorAll('a[download]');
+    downloadBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Downloading...';
+        setTimeout(() => {
+          btn.innerHTML = '✓ Resume Downloaded';
+          if (window.showToast) {
+            window.showToast('Resume download started successfully ✓', 'success');
+          }
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+          }, 3500);
+        }, 1000);
+      });
+    });
+  })();
+
+  // ===== CONTACT FORM VALIDATOR TOAST TRIGGERS =====
+  (function() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+    
+    form.addEventListener('submit', (e) => {
+      const name = document.getElementById('formName').value.trim();
+      const email = document.getElementById('formEmail').value.trim();
+      const msg = document.getElementById('formMsg').value.trim();
+      
+      if (!name || !email || !msg) {
+        if (window.showToast) {
+          window.showToast('Please fill in all the required fields.', 'error');
+        }
+      } else {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          if (window.showToast) {
+            window.showToast('Please enter a valid email address.', 'error');
+          }
+        }
       }
     });
   })();
