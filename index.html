@@ -1675,6 +1675,60 @@
       });
     });
   })();
+
+  // ===== EXPERIENCE TIMELINE OBSERVERS & ACTIVE CENTER HIGHLIGHT =====
+  (function() {
+    const cards = document.querySelectorAll('.tl-card');
+    
+    // 1. Sequential scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          // Delay stagger reveal slightly
+          setTimeout(() => {
+            entry.target.classList.add('revealed');
+          }, idx * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.05
+    });
+
+    cards.forEach(card => revealObserver.observe(card));
+
+    // 2. Active center item highlighter on scroll
+    window.addEventListener('scroll', () => {
+      const viewH = window.innerHeight;
+      const middle = viewH / 2;
+      let activeIndex = -1;
+      let minDistance = Infinity;
+
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(cardCenter - middle);
+        
+        if (distance < minDistance && rect.top < viewH - 120 && rect.bottom > 120) {
+          minDistance = distance;
+          activeIndex = idx;
+        }
+      });
+
+      cards.forEach((card, idx) => {
+        const dot = card.closest('.tl-item').querySelector('.tl-dot');
+        if (idx === activeIndex) {
+          card.classList.add('active-item');
+          if (dot) dot.classList.add('active');
+        } else {
+          card.classList.remove('active-item');
+          if (dot) dot.classList.remove('active');
+        }
+      });
+    });
+  })();
 </script>
 
 </body>
